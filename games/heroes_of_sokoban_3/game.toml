@@ -1,0 +1,7 @@
+slug = "heroes_of_sokoban_3"
+title = "Heroes of Sokoban III: The Bard and The Druid"
+author = "Jonah Ostroff"
+homepage = ""
+tier = "B"
+source = "increpare/PuzzleScript src/demo/heroes_of_sokoban_3.txt (engine demo corpus, MIT repo)"
+url = "https://www.puzzlescript.net/play.html?p=7072276"

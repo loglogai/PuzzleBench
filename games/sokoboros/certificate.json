@@ -1,0 +1,44 @@
+{
+ "slug": "sokoboros",
+ "title": "Sokoboros",
+ "generated_at": "2026-10-12T11:36:56+00:00",
+ "params": {
+  "max_expansions": 200000,
+  "max_seconds": 60.0,
+  "algorithm": "bfs"
+ },
+ "n_levels": 1,
+ "metadata": {
+  "title": "Sokoboros",
+  "author": "Trevor Newton",
+  "homepage": "twitter.com/trevnewt",
+  "noaction": true,
+  "noundo": false,
+  "norestart": false,
+  "realtime_interval": null,
+  "flickscreen": [
+   13,
+   13
+  ],
+  "zoomscreen": null,
+  "run_rules_on_level_start": false,
+  "require_player_movement": false,
+  "throttle_movement": false
+ },
+ "levels": [
+  {
+   "level": 0,
+   "width": 52,
+   "height": 52,
+   "solved": false,
+   "solution": null,
+   "solution_length": null,
+   "expansions": 20000,
+   "unique_states": 5309,
+   "seconds": 62.582,
+   "exhausted": false,
+   "budget_hit": true
+  }
+ ],
+ "wall_seconds": 62.9
+}

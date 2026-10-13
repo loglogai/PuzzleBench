@@ -1,0 +1,8 @@
+slug = "newtons_crates"
+title = "Newton's Crates"
+author = "Andrey Shevchuk"
+homepage = "shevchuk.net"
+tier = "C"
+source = "gist 9cf57ca82a0181de97e4e225bc9bf4ca"
+url = "https://www.puzzlescript.net/play.html?p=9cf57ca82a0181de97e4e225bc9bf4ca"
+flags = "random"

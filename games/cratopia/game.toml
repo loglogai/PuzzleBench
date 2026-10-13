@@ -1,0 +1,7 @@
+slug = "cratopia"
+title = "Cratopia"
+author = "CHz [v1]"
+homepage = "quiteajolt.com"
+tier = "B"
+source = "increpare/PuzzleScript src/demo/cratopia.txt (engine demo corpus, MIT repo)"
+url = "https://www.puzzlescript.net/play.html?p=7114130"

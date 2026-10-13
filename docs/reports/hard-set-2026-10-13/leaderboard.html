@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PuzzleBench Leaderboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ffffff;--surface:#f7f7f5;--ink:#0b0b0b;--ink-2:#4a4945;--muted:#8a8882;--grid:#ebeae6;--axis:#c9c8c0;--line:rgba(11,11,11,.09);
+--s1:#2a78d6;--s2:#eb6834;--ref:#9a988f;--good:#e3f4e3;--bad:#fbe5e5;--warn:#fdecdf;--none:#f1f0ed;--tag:#e8f0fb;--tag-ink:#1d5fae;--code:#f4f3f0}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0e0e0d;--surface:#181817;--ink:#f5f5f3;--ink-2:#c3c2b7;--muted:#898781;--grid:#262624;--axis:#3a3a37;--line:rgba(255,255,255,.09);
+--s1:#3987e5;--s2:#d95926;--ref:#77756e;--good:#173a1a;--bad:#43191a;--warn:#422817;--none:#232321;--tag:#162a44;--tag-ink:#8dbaf0;--code:#1b1b1a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e0e0d;--surface:#181817;--ink:#f5f5f3;--ink-2:#c3c2b7;--muted:#898781;--grid:#262624;--axis:#3a3a37;--line:rgba(255,255,255,.09);
+--s1:#3987e5;--s2:#d95926;--ref:#77756e;--good:#173a1a;--bad:#43191a;--warn:#422817;--none:#232321;--tag:#162a44;--tag-ink:#8dbaf0;--code:#1b1b1a;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:3px}
+.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .in{max-width:880px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:24px}
+nav .brand{font-weight:700;letter-spacing:-.01em;display:flex;align-items:center;gap:8px;text-decoration:none}
+nav .brand i{width:18px;height:18px;display:inline-grid;grid-template-columns:1fr 1fr;gap:2px}
+nav .brand i b{background:var(--ink);border-radius:1px}nav .brand i b:nth-child(2){background:var(--s2)}
+nav .links{display:flex;gap:18px;font-size:14px;color:var(--ink-2);margin-left:auto;overflow-x:auto}
+nav .links a{text-decoration:none;white-space:nowrap}nav .links a:hover{color:var(--ink)}
+main{max-width:880px;margin:0 auto;padding:0 16px 40px}
+.eyebrow{display:inline-block;font-size:13px;font-weight:500;color:var(--ink-2);border:1px solid var(--line);border-radius:999px;padding:2px 12px;margin:56px 0 18px}
+h1{font-size:clamp(40px,7vw,64px);line-height:1.02;letter-spacing:-.035em;font-weight:700;margin:0 0 20px}
+.lede{font-size:18px;color:var(--ink-2);max-width:66ch;margin:0 0 12px}
+.meta{font-size:13px;color:var(--muted);margin:0}
+section{padding-top:64px}
+h2{font-size:26px;letter-spacing:-.02em;font-weight:650;margin:0 0 6px;line-height:1.2}
+.sub{color:var(--ink-2);margin:0 0 20px;max-width:68ch;font-size:15px}
+p{max-width:68ch}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px}
+.seg{display:inline-flex;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{all:unset;cursor:pointer;font-size:13px;padding:4px 12px;border-radius:999px;color:var(--ink-2)}
+.seg button[aria-pressed="true"]{background:var(--bg);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08);font-weight:500}
+.seg button:focus-visible{outline:2px solid var(--s1)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 18px 12px;position:relative;overflow-x:auto}
+.card svg{display:block;width:100%;min-width:600px;height:auto}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--ink-2);margin-bottom:6px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:12px;height:3px;border-radius:2px;display:inline-block}
+.sw.box{height:10px;width:10px;border-radius:2px}
+svg text{font-family:Inter,system-ui,sans-serif;fill:var(--muted);font-size:11px}
+svg .lbl{fill:var(--ink-2);font-size:12px;font-weight:500}
+.tip{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--line);box-shadow:0 4px 16px rgba(0,0,0,.10);border-radius:8px;padding:8px 10px;font-size:12.5px;line-height:1.45;opacity:0;transition:opacity .1s;white-space:nowrap;z-index:3}
+.tip b{font-weight:600}
+.tip .r{display:flex;align-items:center;gap:6px}
+/* leaderboard */
+.lb{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.lb li{display:grid;grid-template-columns:34px 30px 1fr minmax(90px,200px) 112px;align-items:center;gap:12px;padding:14px 4px;border-bottom:1px solid var(--line)}
+.lb .rk{font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums;text-align:right}
+.lb .pm{width:28px;height:28px;border-radius:7px;display:grid;place-items:center;font-size:13px;font-weight:700;color:#fff}
+.lb .pm.A{background:#c96442}.lb .pm.O{background:#111}
+:root[data-theme="dark"] .lb .pm.O{background:#3a3a37}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .lb .pm.O{background:#3a3a37}}
+.lb .pm.R{background:transparent;border:1.5px dashed var(--ref);color:var(--ref)}
+.lb .nm{font-weight:600;font-size:16px;min-width:0}
+.lb .nm small{display:block;font-weight:400;color:var(--muted);font-size:13px}
+.tg{display:inline-block;font-size:11px;font-weight:600;padding:1px 8px;border-radius:999px;background:var(--tag);color:var(--tag-ink);margin-left:6px;vertical-align:2px}
+.tg.warn{background:var(--warn);color:var(--ink-2)}
+.lb .bar{height:6px;background:var(--grid);border-radius:3px;overflow:hidden}
+.lb .bar i{display:block;height:100%;background:var(--ink);border-radius:3px}
+.lb li.ref .bar i{background:var(--ref)}
+.lb li.ref .nm,.lb li.ref .val{color:var(--ink-2)}
+.lb .val{text-align:right;font-variant-numeric:tabular-nums;font-weight:650;font-size:18px;white-space:nowrap}
+.lb .val small{font-weight:400;color:var(--muted);font-size:12px;margin-left:3px}
+.fine{font-size:13px;color:var(--muted);margin:10px 0 0;max-width:72ch}
+/* callout */
+.callout{margin-top:64px;border-radius:16px;padding:28px;background:var(--ink);color:var(--bg);display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}
+.callout h3{margin:0 0 6px;font-size:22px;letter-spacing:-.02em}
+.callout p{margin:0;opacity:.8;font-size:15px}
+.callout .big{font-size:56px;font-weight:700;letter-spacing:-.04em;line-height:1;text-align:right}
+.callout .big small{display:block;font-size:13px;font-weight:400;letter-spacing:0;opacity:.7;margin-top:6px}
+/* tables */
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line)}
+th{font-size:12px;font-weight:500;color:var(--muted);background:var(--surface)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+/* level grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.gm{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 12px 10px}
+.gm h4{margin:0;font-size:14px;font-weight:600;display:flex;justify-content:space-between;gap:8px}
+.gm h4 span{font-weight:400;color:var(--muted);font-size:12px;white-space:nowrap}
+.gm .rows{margin-top:8px;display:grid;grid-template-columns:auto 1fr;gap:3px 8px;align-items:center}
+.gm .who{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:5px;white-space:nowrap}
+.gm .cells{display:flex;gap:2px}
+.gm .c{flex:1;max-width:16px;height:14px;border-radius:2px;background:var(--none)}
+.gm .c.S{background:var(--good);box-shadow:inset 0 0 0 1px color-mix(in srgb,#2e9a3a 40%,transparent)}
+.gm .c.x{background:var(--bad);box-shadow:inset 0 0 0 1px color-mix(in srgb,#d03b3b 40%,transparent)}
+.gm .c.g{background:var(--bad);background-image:repeating-linear-gradient(45deg,transparent 0 2px,color-mix(in srgb,#d03b3b 45%,transparent) 2px 3px)}
+.gm .c.E{background:var(--warn);background-image:repeating-linear-gradient(135deg,transparent 0 2px,color-mix(in srgb,#c98500 50%,transparent) 2px 3px)}
+.gkey{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--ink-2);margin:0 0 12px}
+.gkey span{display:inline-flex;gap:6px;align-items:center}
+.gkey .c{width:14px;height:14px;border-radius:2px;display:inline-block}
+ul.tight,ol.tight{padding-left:20px;max-width:68ch}
+ul.tight li,ol.tight li{margin:6px 0}
+/* prompt + code */
+.prompt{position:relative;background:var(--code);border:1px solid var(--line);border-radius:12px;padding:16px 18px;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink-2)}
+.prompt.clamp{max-height:170px;overflow:hidden}
+.prompt.clamp::after{content:"";position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(transparent,var(--code));border-radius:0 0 12px 12px}
+.btn{all:unset;cursor:pointer;font-size:13px;font-weight:500;padding:6px 14px;border:1px solid var(--line);border-radius:999px;margin-top:10px;background:var(--bg)}
+.btn:hover{background:var(--surface)}.btn:focus-visible{outline:2px solid var(--s1)}
+blockquote{margin:12px 0 0;padding:14px 16px;background:var(--surface);border-radius:12px;border:1px solid var(--line);font-size:13.5px;color:var(--ink-2);white-space:pre-wrap;overflow-wrap:anywhere}
+blockquote cite{display:block;font-style:normal;font-size:12px;color:var(--muted);margin-bottom:6px}
+.diagram{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:18px}
+.diagram svg{display:block;width:100%;height:auto}
+.diagram .bx{fill:var(--bg);stroke:var(--axis);stroke-width:1.2}
+.diagram .t1{fill:var(--ink);font-size:13px;font-weight:600}
+.diagram .t2{fill:var(--muted);font-size:11px}
+.diagram .ar{stroke:var(--ink-2);stroke-width:1.4;fill:none}
+footer{border-top:1px solid var(--line);margin-top:80px}
+footer .in{max-width:880px;margin:0 auto;padding:28px 16px 48px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+@media (max-width:640px){
+  .lb li{grid-template-columns:22px 26px 1fr 92px;gap:10px}
+  .lb .bar{display:none}
+  .lb .val{font-size:16px}
+  .callout{grid-template-columns:1fr;padding:22px}.callout .big{text-align:left}
+  nav .links{display:none}
+  section{padding-top:48px}
+}
+</style>
+</head>
+<body>
+<nav><div class="in">
+  <a class="brand" href="#top"><i><b></b><b></b><b></b><b></b></i>PuzzleBench</a>
+  <div class="links"><a href="#leaderboard">Leaderboard</a><a href="#tiers">Tiers</a><a href="#games">Games</a><a href="#how">How it works</a><a href="#ceiling">Ceiling</a><a href="#cite">Cite</a></div>
+</div></nav>
+
+<main id="top">
+  <span class="eyebrow">Eval</span>
+  <h1>PuzzleBench</h1>
+  <p class="lede">PuzzleBench puts frontier models in front of hand-made <a href="https://www.puzzlescript.net/">PuzzleScript</a> games, running on the real engine, and tells them nothing about the rules. A model sees a grid of glyphs and a legend. It has to work out what it controls, what the objects do and what winning means, then solve levels that get much harder as the game goes on. Most levels in the hard set are beyond a 200,000-state breadth-first search.</p>
+  <p class="meta" id="meta"></p>
+
+  <section id="curve">
+    <h2>Levels solved over the turn budget</h2>
+    <p class="sub" id="curve-sub"></p>
+    <div class="card" id="curve-card">
+      <div class="legend" id="curve-legend"></div>
+      <svg id="curve-svg" viewBox="0 0 820 300" role="img" aria-label="Share of levels solved within N turns, per model"></svg>
+      <div class="tip" id="curve-tip"></div>
+    </div>
+  </section>
+
+  <section id="leaderboard">
+    <h2>Current leaderboard</h2>
+    <p class="sub">Index-weighted solve score: level <i>k</i> counts <i>k</i> times, so later and harder levels count for more, as in ARC-AGI-3. A score of 1 means every level in range was solved.</p>
+    <div class="controls">
+      <div class="seg" id="set-seg"><button data-v="hard" aria-pressed="true">Hard set</button><button data-v="prior" aria-pressed="false">Previous set</button></div>
+      <div class="seg" id="scope-seg"><button data-v="h2h" aria-pressed="true">Head-to-head</button><button data-v="all" aria-pressed="false">All games played</button></div>
+    </div>
+    <ol class="lb" id="lb"></ol>
+    <p class="fine" id="lb-note"></p>
+  </section>
+
+  <div class="callout">
+    <div><h3>Beyond brute force</h3><p id="beyond-text"></p></div>
+    <div class="big" id="beyond-num"></div>
+  </div>
+
+  <section id="tiers">
+    <h2>Score by difficulty tier</h2>
+    <p class="sub">Tier A is classic Sokoban-family games. Tier B is long games with escalating mechanics. Tier C is obscure, mechanically novel games picked because search struggles on them. The grey bar is the BFS reference over the same levels.</p>
+    <div class="card" id="tier-card">
+      <div class="legend" id="tier-legend"></div>
+      <svg id="tier-svg" viewBox="0 0 820 240" role="img" aria-label="Score by tier, per model, with the BFS reference"></svg>
+      <div class="tip" id="tier-tip"></div>
+    </div>
+  </section>
+
+  <section id="cost">
+    <h2>What a solved level takes</h2>
+    <p class="sub">Measured over every level each model played. Efficiency is min(1.15, (BFS-optimal / actions taken)²) on solved levels that have a BFS reference: 1 means an optimal solution.</p>
+    <div class="tbl"><table id="cost-tbl"></table></div>
+  </section>
+
+  <section id="games">
+    <h2>Game by game</h2>
+    <p class="sub">Every level in range, by game. The top row of each card is the BFS certificate. A game stops after three unsolved levels in a row, so grey cells at the end mean the level was never reached. A row marked “unscored” is a game still running or one with a harness error; it is left out of every score.</p>
+    <div class="controls"><div class="seg" id="grid-seg"><button data-v="h2h" aria-pressed="true">Head-to-head</button><button data-v="all" aria-pressed="false">All games</button></div></div>
+    <div class="gkey">
+      <span><i class="c" style="background:var(--good);box-shadow:inset 0 0 0 1px color-mix(in srgb,#2e9a3a 40%,transparent)"></i>Solved</span>
+      <span><i class="c" style="background:var(--bad);box-shadow:inset 0 0 0 1px color-mix(in srgb,#d03b3b 40%,transparent)"></i>Out of budget</span>
+      <span><i class="c" style="background:var(--bad);background-image:repeating-linear-gradient(45deg,transparent 0 2px,color-mix(in srgb,#d03b3b 45%,transparent) 2px 3px)"></i>Gave up</span>
+      <span><i class="c" style="background:var(--warn);background-image:repeating-linear-gradient(135deg,transparent 0 2px,color-mix(in srgb,#c98500 50%,transparent) 2px 3px)"></i>Harness error (neutral)</span>
+      <span><i class="c" style="background:var(--none)"></i>Not reached</span>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="tip" id="grid-tip" style="position:fixed"></div>
+  </section>
+
+  <section id="changes">
+    <h2>What changed from the previous set</h2>
+    <p class="sub" id="changes-sub"></p>
+    <ul class="tight">
+      <li><b>Harder games.</b> The previous set was mostly classic Sokoban variants, and the top models solved nearly everything on it. Games that every model solved moved to an archive. In their place are games that a 200k-expansion BFS mostly cannot solve.</li>
+      <li><b>Longer horizon.</b> Levels 1 to 12 of each game are in range instead of 1 to 8. Later levels are where the mechanics combine, and the score weights them most.</li>
+      <li><b>Maximum reasoning effort.</b> Both models run at their highest effort setting<span id="effort-note"></span>.</li>
+      <li><b>Harness errors are neutral.</b> A level that ends in a harness or API error is excluded from the score, not counted as a failure, and can be replayed with <code class="mono">pb rerun</code>.</li>
+    </ul>
+  </section>
+
+  <section id="how">
+    <h2>How PuzzleBench works</h2>
+    <p>Each game runs on the unmodified PuzzleScript engine inside a Node daemon, so rules, undo, restart and win checks behave exactly as they do in the browser. The engine is validated by replaying upstream's 770 recorded play sessions.</p>
+    <p>Each turn the model gets the current level as a character grid with a legend, plus any notes it left itself on earlier levels. It replies with reasoning and one line of up to <span id="apt"></span> actions. Models run through their own CLI (Claude Code or Codex) with every tool disabled, in an empty working directory, so they cannot write a solver. All search happens in their reasoning.</p>
+    <p>A level has a budget of <span id="bud"></span>. Every level was screened beforehand with a breadth-first search, and that BFS certificate gives the optimal solution length for efficiency scoring and shows which levels a brute-force search cannot solve.</p>
+    <div class="diagram">
+      <svg viewBox="0 0 820 170" role="img" aria-label="Turn loop: engine daemon renders the level, runner builds the prompt, model CLI replies with actions, runner applies them to the engine">
+        <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink-2)"/></marker></defs>
+        <rect class="bx" x="10" y="40" width="200" height="80" rx="10"/><text class="t1" x="110" y="74" text-anchor="middle">PuzzleScript engine</text><text class="t2" x="110" y="94" text-anchor="middle">unmodified, Node daemon (psd.js)</text>
+        <rect class="bx" x="310" y="40" width="200" height="80" rx="10"/><text class="t1" x="410" y="74" text-anchor="middle">Runner</text><text class="t2" x="410" y="94" text-anchor="middle">prompt · budget · scoring</text>
+        <rect class="bx" x="610" y="40" width="200" height="80" rx="10"/><text class="t1" x="710" y="74" text-anchor="middle">Model CLI</text><text class="t2" x="710" y="94" text-anchor="middle">no tools · empty workdir</text>
+        <path class="ar" d="M210 66 H306" marker-end="url(#ah)"/><text class="t2" x="258" y="58" text-anchor="middle">grid + legend</text>
+        <path class="ar" d="M306 98 H214" marker-end="url(#ah)"/><text class="t2" x="258" y="116" text-anchor="middle">actions</text>
+        <path class="ar" d="M510 66 H606" marker-end="url(#ah)"/><text class="t2" x="558" y="58" text-anchor="middle">level + notes</text>
+        <path class="ar" d="M606 98 H514" marker-end="url(#ah)"/><text class="t2" x="558" y="116" text-anchor="middle">ACTIONS: …</text>
+        <text class="t2" x="410" y="156" text-anchor="middle">repeat until solved, out of budget, or “giveup”</text>
+      </svg>
+    </div>
+  </section>
+
+  <section id="prompt">
+    <h2>System prompt</h2>
+    <p class="sub">The same prompt for every model on the discovery track. The first user message adds the game title, level number, legend and map.</p>
+    <div class="prompt clamp mono" id="sp"></div>
+    <button class="btn" id="sp-btn" aria-expanded="false">Show more</button>
+  </section>
+
+  <section id="ceiling">
+    <h2>Where's the ceiling?</h2>
+    <p class="sub">The scores leave room at the top, and the failures show where it is.</p>
+    <ol class="tight" id="ceiling-list"></ol>
+    <div id="fails"></div>
+  </section>
+
+  <section id="cite">
+    <h2>Citation</h2>
+    <div class="prompt mono" id="bib"></div>
+    <button class="btn" id="bib-btn">Copy</button>
+  </section>
+</main>
+
+<footer><div class="in"><span>PuzzleBench · games © their authors · engine © increpare (MIT)</span><span id="foot"></span></div></footer>
+
+<script id="data" type="application/json">{"title":"PuzzleBench hard set","generated":"2026-10-13T12:41+00:00","budget":{"max_turns":20,"max_actions":200,"max_actions_per_turn":20,"stop_after_consecutive_fails":3},"levels":"0-11","games_total":25,"labels":["claude-opus-5","gpt-6-astra"],"leaderboard":{"rows":[{"label":"claude-opus-5","model":"claude-opus-5","effort":"max","agent":"claude-code","provider":"Anthropic","mark":"A","h2h":0.848,"h2h_se":0.05727066065123198,"all":0.848,"all_se":0.05727066065123198,"games":8,"partial":true,"errors":9,"solved":126,"played":142,"turns":1088,"efficiency":0.564,"turn_s":314.8,"median_turns":6.0,"tok_solved":91591,"beyond":50},{"label":"gpt-6-astra","model":"gpt-6-astra","effort":"max","agent":"codex","provider":"OpenAI","mark":"O","h2h":0.881125,"h2h_se":0.06602067790256538,"all":0.7592,"all_se":0.06529583958160479,"games":25,"partial":false,"errors":0,"solved":193,"played":225,"turns":2084,"efficiency":0.506,"turn_s":79.8,"median_turns":7,"tok_solved":79067,"beyond":92}],"h2h_games":["clearing_space","explod","hazard_golf","heroes_of_sokoban_2","mini_nomerads","mirror_isles","programaze","slidings"],"bfs":0.3853778166278166,"bfs_se":0.10188140341535627},"curves":{"claude-opus-5":[0.061,0.1585,0.2195,0.3293,0.4268,0.5854,0.6585,0.7195,0.7317,0.7805,0.7927,0.7927,0.8049,0.8049,0.8171,0.8415,0.8659,0.8659,0.8902,0.8902],"gpt-6-astra":[0.0366,0.1098,0.1707,0.3171,0.4634,0.561,0.6098,0.6341,0.6829,0.7073,0.7439,0.7561,0.8293,0.8659,0.8902,0.8902,0.9146,0.9146,0.9146,0.9146]},"tiers":{"A":{"n":1,"scores":{"claude-opus-5":0.894,"gpt-6-astra":0.773},"bfs":1.0},"B":{"n":2,"scores":{"claude-opus-5":0.663,"gpt-6-astra":0.734},"bfs":0.353},"C":{"n":5,"scores":{"claude-opus-5":0.913,"gpt-6-astra":0.962},"bfs":0.276}},"grid":[{"game":"atlas_shrank","title":"Atlas Shrank","tier":"C","n":12,"bfs":["S","S","S","S","x","S","x","x","x","x","x","x"],"ref":[6,21,33,40,null,33,null,null,null,null,null,null],"cells":{"claude-opus-5":["S","S","S","S",".",".",".",".",".",".",".","."],"gpt-6-astra":["S","S","S","S","x","S","S","g","g","g",".","."]},"scores":{"claude-opus-5":0.128,"gpt-6-astra":0.295},"counted":["gpt-6-astra"]},{"game":"clearing_space","title":"Clearing space","tier":"C","n":11,"bfs":["S","S","x","S","S","x","x","x","x","x","x"],"ref":[11,13,null,21,33,null,null,null,null,null,null],"cells":{"claude-opus-5":["S","S","S","S","x","S","S","S","S","S","S"],"gpt-6-astra":["S","S","S","S","S","S","S","S","g","S","S"]},"scores":{"claude-opus-5":0.924,"gpt-6-astra":0.864},"counted":["claude-opus-5","gpt-6-astra"]},{"game":"crate_assembler","title":"Crate Assembler","tier":"C","n":16,"bfs":["S","x","S","S","x","x","S","S","S","x","x","x"],"ref":[11,null,40,58,null,null,44,47,66,null,null,null],"cells":{"claude-opus-5":["S",".",".",".",".",".",".",".",".",".",".","."],"gpt-6-astra":["S","S","S","S","S","S","S","S","S","S","g","g"]},"scores":{"claude-opus-5":0.013,"gpt-6-astra":0.705},"counted":["gpt-6-astra"]},{"game":"cratopia","title":"Cratopia","tier":"B","n":17,"bfs":["S","S","S","x","S","x","x","x","x","x","x","x"],"ref":[23,92,43,null,30,null,null,null,null,null,null,null],"cells":{"claude-opus-5":["S","S","S","S","S",".",".",".",".",".",".","."],"gpt-6-astra":["S","S","S","S","S","S","S","S","S","S","S","S"]},"scores":{"claude-opus-5":0.192,"gpt-6-astra":1.0},"counted":["gpt-6-astra"]},{"game":"dollyban","title":"Dollyban","tier":"C","n":15,"bfs":["S","S","S","S","S","x","S","x","x","x","x","x"],"ref":[27,35,52,52,48,null,39,null,null,null,null,null],"cells":{"claude-opus-5":["S",".",".",".",".",".",".",".",".",".",".","."],"gpt-6-astra":["S","S","S","S","S","S","S","S","S","S","S","S"]},"scores":{"claude-opus-5":0.013,"gpt-6-astra":1.0},"counted":["gpt-6-astra"]},{"game":"explod","title":"Explod","tier":"C","n":10,"bfs":["S","S","S","x","S","x","S","x","x","x"],"ref":[25,15,17,null,24,null,29,null,null,null],"cells":{"claude-opus-5":["S","S","S","S","S","S","S","S","S","S"],"gpt-6-astra":["S","S","g","S","S","S","S","S","S","S"]},"scores":{"claude-opus-5":1.0,"gpt-6-astra":0.945},"counted":["claude-opus-5","gpt-6-astra"]},{"game":"fall_leaves","title":"Fall Leaves","tier":"C","n":7,"bfs":["x","x","x","x","x","x","x"],"ref":[null,null,null,null,null,null,null],"cells":{"claude-opus-5":["S","S","S","S","E","g","E"],"gpt-6-astra":["S","S","S","S","S","S","S"]},"scores":{"claude-opus-5":0.625,"gpt-6-astra":1.0},"counted":["gpt-6-astra"]},{"game":"hazard_golf","title":"Hazard Golf","tier":"C","n":9,"bfs":["S","S","S","x","S","S","S","x","x"],"ref":[13,21,24,null,12,14,20,null,null],"cells":{"claude-opus-5":["S","S","x","S","S","S","S","S","S"],"gpt-6-astra":["S","S","S","S","S","S","S","S","S"]},"scores":{"claude-opus-5":0.933,"gpt-6-astra":1.0},"counted":["claude-opus-5","gpt-6-astra"]},{"game":"heroes_of_sokoban_2","title":"Heroes of Sokoban II: Monsters","tier":"B","n":22,"bfs":["x","S","S","S","S","x","S","S","x","x","x","x"],"ref":[null,31,22,23,21,null,35,19,null,null,null,null],"cells":{"claude-opus-5":["S","S","S","S","S","S","S","S","S","S","g","S"],"gpt-6-astra":["S","S","S","S","S","S","S","S","S","S","S","S"]},"scores":{"claude-opus-5":0.859,"gpt-6-astra":1.0},"counted":["claude-opus-5","gpt-6-astra"]},{"game":"heroes_of_sokoban_3","title":"Heroes of Sokoban III: The Bard and The Druid","tier":"B","n":22,"bfs":["x","S","S","S","S","S","S","x","S","x","x","x"],"ref":[null,28,27,18,20,36,55,null,46,null,null,null],"cells":{"claude-opus-5":["S","S","S","S","x","S","S",".",".",".",".","."],"gpt-6-astra":["S","S","S","S","S","S","x","S","S","S","g","S"]},"scores":{"claude-opus-5":0.295,"gpt-6-astra":0.769},"counted":["gpt-6-astra"]},{"game":"indigestion","title":"Indigestion","tier":"C","n":16,"bfs":["S","S","S","x","x","S","S","x","x","x","x","x"],"ref":[8,12,21,null,null,21,29,null,null,null,null,null],"cells":{"claude-opus-5":["S","S","S","S","S","S","S",".",".",".",".","."],"gpt-6-astra":["S","S","S","S","S","S","S","S","S","S","g","S"]},"scores":{"claude-opus-5":0.359,"gpt-6-astra":0.859},"counted":["gpt-6-astra"]},{"game":"lightdown","title":"Lightdown","tier":"C","n":8,"bfs":["S","S","x","x","S","x","x","x"],"ref":[19,26,null,null,28,null,null,null],"cells":{"claude-opus-5":["S","S","S","S","S","S","E","E"],"gpt-6-astra":["S","S","S","S","S","S","S","S"]},"scores":{"claude-opus-5":1.0,"gpt-6-astra":1.0},"counted":["gpt-6-astra"]},{"game":"mazezam","title":"MazezaM","tier":"B","n":30,"bfs":["S","S","S","S","S","S","S","S","S","S","S","S"],"ref":[15,27,41,42,62,55,74,57,55,87,74,74],"cells":{"claude-opus-5":["S","S","S","S","S","E","S","x","x","E","E","."],"gpt-6-astra":["S","S","S","S","S","S","S","S","S","S","S","S"]},"scores":{"claude-opus-5":0.564,"gpt-6-astra":1.0},"counted":["gpt-6-astra"]},{"game":"mini_nomerads","title":"Mini Nomerads","tier":"B","n":9,"bfs":["S","S","S","S","S","x","x","x","x"],"ref":[2,2,14,18,9,null,null,null,null],"cells":{"claude-opus-5":["S","S","S","S","S","S","g","g","g"],"gpt-6-astra":["S","S","S","S","S","S","g","g","g"]},"scores":{"claude-opus-5":0.467,"gpt-6-astra":0.467},"counted":["claude-opus-5","gpt-6-astra"]},{"game":"mirror_isles","title":"Mirror Isles","tier":"C","n":22,"bfs":["S","S","x","S","x","x","x","S","S","x","x","x"],"ref":[15,27,null,25,null,null,null,63,42,null,null,null],"cells":{"claude-opus-5":["S","S","S","S","S","S","S","S","S","S","S","x"],"gpt-6-astra":["S","S","S","S","S","S","S","S","S","S","S","S"]},"scores":{"claude-opus-5":0.846,"gpt-6-astra":1.0},"counted":["claude-opus-5","gpt-6-astra"]},{"game":"muraphilic_multiban","title":"Muraphilic Monophobic Multiban","tier":"C","n":8,"bfs":["x","S","x","S","x","x","x","x"],"ref":[null,3,null,18,null,null,null,null],"cells":{"claude-opus-5":["S","S","S","S","S","S","S","E"],"gpt-6-astra":["S","S","S","S","S","S","S","S"]},"scores":{"claude-opus-5":1.0,"gpt-6-astra":1.0},"counted":["gpt-6-astra"]},{"game":"newtons_crates","title":"Newton's Crates","tier":"C","n":17,"bfs":["S","S","S","S","S","x","x","x","x","x","x","x"],"ref":[24,79,55,61,49,null,null,null,null,null,null,null],"cells":{"claude-opus-5":["S","S","S","S","S","S","g","g","g","E",".","."],"gpt-6-astra":["S","S","S","S","S","S","S","g","S","S","g","g"]},"scores":{"claude-opus-5":0.467,"gpt-6-astra":0.603},"counted":["gpt-6-astra"]},{"game":"programaze","title":"PrograMaze","tier":"C","n":8,"bfs":["S","x","x","x","x","x","x","x"],"ref":[8,null,null,null,null,null,null,null],"cells":{"claude-opus-5":["S","S","S","S","g","S","S","S"],"gpt-6-astra":["S","S","S","S","S","S","S","S"]},"scores":{"claude-opus-5":0.861,"gpt-6-astra":1.0},"counted":["claude-opus-5","gpt-6-astra"]},{"game":"season_finale","title":"Season Finale","tier":"C","n":12,"bfs":["S","S","S","x","x","x","x","x","x","x","x","x"],"ref":[35,51,48,null,null,null,null,null,null,null,null,null],"cells":{"claude-opus-5":[".",".",".",".",".",".",".",".",".",".",".","."],"gpt-6-astra":["S","S","x","x","x",".",".",".",".",".",".","."]},"scores":{"claude-opus-5":null,"gpt-6-astra":0.038},"counted":["gpt-6-astra"]},{"game":"slidings","title":"Slidings","tier":"A","n":11,"bfs":["S","S","S","S","S","S","S","S","S","S","S"],"ref":[5,6,8,7,11,13,15,14,12,11,17],"cells":{"claude-opus-5":["S","S","S","S","S","S","g","S","S","S","S"],"gpt-6-astra":["S","S","S","S","S","S","g","g","S","S","S"]},"scores":{"claude-opus-5":0.894,"gpt-6-astra":0.773},"counted":["claude-opus-5","gpt-6-astra"]},{"game":"sokoban_cubed","title":"Sokoban[Sokoban[Sokoban]]]","tier":"C","n":1,"bfs":["x"],"ref":[null],"cells":{"claude-opus-5":["."],"gpt-6-astra":["S"]},"scores":{"claude-opus-5":null,"gpt-6-astra":1.0},"counted":["gpt-6-astra"]},{"game":"sokoboros","title":"Sokoboros","tier":"C","n":1,"bfs":["x"],"ref":[null],"cells":{"claude-opus-5":["."],"gpt-6-astra":["g"]},"scores":{"claude-opus-5":null,"gpt-6-astra":0.0},"counted":["gpt-6-astra"]},{"game":"stand_off","title":"Stand Off","tier":"C","n":10,"bfs":["S","S","x","x","x","x","S","x","x","x"],"ref":[20,42,null,null,null,null,17,null,null,null],"cells":{"claude-opus-5":[".",".",".",".",".",".",".",".",".","."],"gpt-6-astra":["S","S","S","S","g","S","S","g","g","x"]},"scores":{"claude-opus-5":null,"gpt-6-astra":0.418},"counted":["gpt-6-astra"]},{"game":"talo_pipi_2","title":"Talo Pipi 2","tier":"C","n":9,"bfs":["x","S","x","x","S","x","x","x","S"],"ref":[null,35,null,null,39,null,null,null,1],"cells":{"claude-opus-5":[".",".",".",".",".",".",".",".","."],"gpt-6-astra":["x","S","g","S","S","g","g","g","."]},"scores":{"claude-opus-5":null,"gpt-6-astra":0.244},"counted":["gpt-6-astra"]},{"game":"watch_your_step","title":"Watch Your Step","tier":"C","n":1,"bfs":["x"],"ref":[null],"cells":{"claude-opus-5":["."],"gpt-6-astra":["S"]},"scores":{"claude-opus-5":null,"gpt-6-astra":1.0},"counted":["gpt-6-astra"]}],"beyond":{"claude-opus-5":50,"gpt-6-astra":92},"dropped":[{"game":"bouncers","title":"Bouncers"},{"game":"candy_scroll","title":"The Saga of the Candy Scroll"},{"game":"i_have_no_mouth","title":"I Have No Mouth, And I Must Toggle Blocks On All Sides Of Me"},{"game":"microban","title":"Microban"},{"game":"sokoban_basic","title":"Simple Block Pushing Game"},{"game":"transition","title":"Transition"}],"false_giveups":{"claude-opus-5":["slidings L7 (15-move solution exists)"],"gpt-6-astra":["explod L3 (17-move solution exists)","slidings L7 (15-move solution exists)","slidings L8 (14-move solution exists)"]},"giveups":{"claude-opus-5":10,"gpt-6-astra":25},"budget_fails":{"claude-opus-5":6,"gpt-6-astra":7},"median_turns":{"claude-opus-5":6.0,"gpt-6-astra":7},"tok_solved":{"claude-opus-5":91591,"gpt-6-astra":79067},"unsolved_by_all":["atlas_shrank L5","atlas_shrank L8","atlas_shrank L9","atlas_shrank L10","crate_assembler L11","crate_assembler L12","heroes_of_sokoban_3 L11","indigestion L11","mini_nomerads L7","mini_nomerads L8","mini_nomerads L9","newtons_crates L8","newtons_crates L11","newtons_crates L12","season_finale L4","season_finale L5","sokoboros L1","stand_off L5","stand_off L8","stand_off L9","stand_off L10","talo_pipi_2 L1","talo_pipi_2 L3","talo_pipi_2 L6","talo_pipi_2 L7","talo_pipi_2 L8"],"failures":[{"model":"claude-opus-5","game":"atlas_shrank","level":4,"turns":19,"actions":135,"gave_up":true,"excerpt":"\u2026 \u2022 Switches are pressed by a crate OR by the player standing on them; a door opens only when ALL its switches are pressed, and re-closes instantly. You MAY stand (and hold a crate) inside a door as it closes, and can mantle out sideways afterwards \u2014 this is how you smuggle a crate past a door (stand in the doorway, `action` the switch crate, then mantle out).\n\u2022 Planning heuristics: never drop a crate onto a wall-top that is a step in your own climbing chain (it blocks that mantle forever); never push a crate to a wall/edge where you cannot reach its far side; to pass a crate in a tight corridor, lift it and step \u2014 it lands where you stood, putting you on its other side.\n\nACTIONS: giveup"},{"model":"gpt-6-astra","game":"atlas_shrank","level":4,"turns":20,"actions":174,"gave_up":false,"excerpt":"I was facing away from the crate when I tried to lift it. I\u2019ll correct that and build the steps on the right.\nACTIONS: right action right right right action right action left left left left action left right action right right right right"}],"system_prompt":"You are playing a turn-based grid puzzle game and your goal is to complete the current level.\nYou are not told the rules or what completing the level means. Work them out by acting and observing what changes.\n\nEach turn you receive the level as a grid of glyphs plus a legend. Reply with brief reasoning, then end with one line:\nACTIONS: a1 a2 a3 ...\nlisting up to 20 actions from the available set, executed in order. Actions are: up, down, left, right, action (the game's button), undo (revert the previous action), restart (reset the level).\nAn action that changes nothing still counts against your action budget. The level ends the moment it is completed; remaining actions are ignored.\nIf you are certain the level cannot be completed, reply with the line: ACTIONS: giveup\nYou may keep notes for later levels by including a line starting with NOTES: before the ACTIONS line.","prior":{"generated":"2026-09-28T16:16+00:00","levels":"0-7","leaderboard":{"rows":[{"label":"claude-opus-5","model":"claude-opus-5","effort":"high","agent":"claude-code","provider":"Anthropic","mark":"A","h2h":0.9483571428571429,"h2h_se":0.03177541504952939,"all":0.9483571428571429,"all_se":0.03177541504952939,"games":14,"partial":false,"errors":0,"solved":92,"played":96,"turns":563,"efficiency":0.641,"turn_s":null,"median_turns":4.0,"tok_solved":null,"beyond":26},{"label":"gpt-6-astra @max","model":"gpt-6-astra","effort":"max","agent":"codex","provider":"OpenAI","mark":"O","h2h":0.9762142857142857,"h2h_se":0.023785714285714285,"all":0.9762142857142857,"all_se":0.023785714285714285,"games":14,"partial":false,"errors":0,"solved":94,"played":96,"turns":502,"efficiency":0.656,"turn_s":null,"median_turns":4.0,"tok_solved":null,"beyond":29},{"label":"gpt-6-astra @xhigh","model":"gpt-6-astra","effort":"xhigh","agent":"codex","provider":"OpenAI","mark":"O","h2h":0.8651428571428571,"h2h_se":0.07917679876774711,"all":0.8651428571428571,"all_se":0.07917679876774711,"games":14,"partial":false,"errors":0,"solved":84,"played":92,"turns":568,"efficiency":0.635,"turn_s":null,"median_turns":5.0,"tok_solved":null,"beyond":23},{"label":"gpt-6-astra @high","model":"gpt-6-astra","effort":"high","agent":"codex","provider":"OpenAI","mark":"O","h2h":0.8233571428571429,"h2h_se":0.08352650478482779,"all":0.8233571428571429,"all_se":0.08352650478482779,"games":14,"partial":false,"errors":0,"solved":81,"played":92,"turns":618,"efficiency":0.601,"turn_s":null,"median_turns":5,"tok_solved":null,"beyond":21},{"label":"claude-fable-5-1","model":"claude-fable-5-1","effort":"high","agent":"claude-code","provider":"Anthropic","mark":"A","h2h":0.8630714285714286,"h2h_se":0.059055893089802844,"all":0.8630714285714286,"all_se":0.059055893089802844,"games":14,"partial":false,"errors":0,"solved":84,"played":96,"turns":562,"efficiency":0.558,"turn_s":null,"median_turns":4.0,"tok_solved":null,"beyond":23}],"h2h_games":["atlas_shrank","constellationz","cratopia","heroes_of_sokoban","heroes_of_sokoban_2","heroes_of_sokoban_3","kettle","limerick","microban","notsnake","slidings","sokoban_basic","take_heart_lass","zen_puzzle_garden"],"bfs":0.6071428571428571,"bfs_se":0.09718327943495557}}}</script>
+<script>
+const D = JSON.parse(document.getElementById('data').textContent);
+const NS = 'http://www.w3.org/2000/svg';
+const COL = ['var(--s1)', 'var(--s2)'];
+const colOf = l => COL[D.labels.indexOf(l)] || 'var(--ref)';
+const pct = x => (x * 100).toFixed(0) + '%';
+const f3 = x => x == null ? '–' : x.toFixed(3);
+const fK = n => n == null ? '–' : n >= 1e6 ? (n / 1e6).toFixed(1) + 'M' : n >= 1e3 ? Math.round(n / 1e3) + 'K' : String(n);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const el = (tag, attrs = {}, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent && parent.appendChild(e); return e; };
+const LB = D.leaderboard, rows = LB.rows, h2h = new Set(LB.h2h_games), B = D.budget;
+const rowOf = l => rows.find(r => r.label === l);
+const nice = l => { const r = rowOf(l); return r ? r.model : l; };
+
+// header meta
+const partial = rows.filter(r => r.partial);
+document.getElementById('meta').textContent = `Updated ${'13 October 2026'} · ${D.games_total} games${D.dropped.length ? ` (${D.dropped.length} saturated games excluded)` : ''} · levels ${D.levels.replace('-', '–').replace(/\d+/g, n => +n + 1)} · discovery track (no rules shown)`;
+document.getElementById('apt').textContent = B.max_actions_per_turn;
+document.getElementById('bud').textContent = `${B.max_turns} turns and ${B.max_actions} actions; a game stops after ${B.stop_after_consecutive_fails} unsolved levels in a row`;
+document.getElementById('foot').textContent = `Generated ${D.generated.slice(0, 16).replace('T', ' ')} UTC`;
+
+// ---------- curve
+(function curve() {
+  const svg = document.getElementById('curve-svg'), tip = document.getElementById('curve-tip'), card = document.getElementById('curve-card');
+  const W = 820, H = 300, m = {l: 44, r: 96, t: 12, b: 36}, T = B.max_turns;
+  const x = t => m.l + (t - 1) / (T - 1) * (W - m.l - m.r), y = v => m.t + (1 - v) * (H - m.t - m.b);
+  for (const v of [0, .25, .5, .75, 1]) {
+    el('line', {x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: v ? 'var(--grid)' : 'var(--axis)'}, svg);
+    el('text', {x: m.l - 8, y: y(v) + 4, 'text-anchor': 'end'}, svg).textContent = pct(v);
+  }
+  for (let t = 1; t <= T; t++) if (t === 1 || t % 5 === 0) el('text', {x: x(t), y: H - m.b + 18, 'text-anchor': 'middle'}, svg).textContent = t;
+  el('text', {x: (m.l + W - m.r) / 2, y: H - 4, 'text-anchor': 'middle'}, svg).textContent = 'turns spent on the level';
+  const leg = document.getElementById('curve-legend');
+  const ends = [];
+  D.labels.forEach(l => {
+    const pts = D.curves[l];
+    el('path', {d: pts.map((v, i) => (i ? 'L' : 'M') + x(i + 1).toFixed(1) + ' ' + y(v).toFixed(1)).join(''), fill: 'none', stroke: colOf(l), 'stroke-width': 2, 'stroke-linejoin': 'round'}, svg);
+    ends.push({l, v: pts[T - 1]});
+    leg.insertAdjacentHTML('beforeend', `<span><i class="sw" style="background:${colOf(l)}"></i>${esc(nice(l))}</span>`);
+  });
+  ends.sort((a, b) => b.v - a.v);
+  let lastY = -99;
+  ends.forEach(e => { let yy = Math.max(y(e.v) + 4, lastY + 15); lastY = yy;
+    el('circle', {cx: x(T), cy: y(e.v), r: 4, fill: colOf(e.l), stroke: 'var(--surface)', 'stroke-width': 2}, svg);
+    el('text', {x: x(T) + 10, y: yy, class: 'lbl'}, svg).textContent = pct(e.v); });
+  const cross = el('line', {y1: m.t, y2: H - m.b, stroke: 'var(--axis)', 'stroke-dasharray': '3 3', opacity: 0}, svg);
+  const dots = D.labels.map(l => el('circle', {r: 4.5, fill: colOf(l), stroke: 'var(--surface)', 'stroke-width': 2, opacity: 0}, svg));
+  const hit = el('rect', {x: m.l, y: m.t, width: W - m.l - m.r, height: H - m.t - m.b, fill: 'transparent'}, svg);
+  const move = ev => {
+    const p = svg.getBoundingClientRect(), sx = (ev.clientX - p.left) * W / p.width;
+    const t = Math.max(1, Math.min(T, Math.round(1 + (sx - m.l) / (W - m.l - m.r) * (T - 1))));
+    cross.setAttribute('x1', x(t)); cross.setAttribute('x2', x(t)); cross.setAttribute('opacity', 1);
+    D.labels.forEach((l, i) => { dots[i].setAttribute('cx', x(t)); dots[i].setAttribute('cy', y(D.curves[l][t - 1])); dots[i].setAttribute('opacity', 1); });
+    tip.innerHTML = `<b>Within ${t} turn${t > 1 ? 's' : ''}</b>` + D.labels.slice().sort((a, b) => D.curves[b][t - 1] - D.curves[a][t - 1])
+      .map(l => `<div class="r"><i class="sw" style="background:${colOf(l)}"></i>${esc(nice(l))} <b style="margin-left:auto;padding-left:12px">${pct(D.curves[l][t - 1])}</b></div>`).join('');
+    const c = card.getBoundingClientRect(), px = x(t) / W * p.width + p.left - c.left;
+    tip.style.left = (px > c.width * .6 ? px - tip.offsetWidth - 14 : px + 14) + 'px'; tip.style.top = (p.top - c.top + 20) + 'px'; tip.style.opacity = 1;
+  };
+  hit.addEventListener('pointermove', move);
+  hit.addEventListener('pointerleave', () => { tip.style.opacity = 0; cross.setAttribute('opacity', 0); dots.forEach(d => d.setAttribute('opacity', 0)); });
+  document.getElementById('curve-sub').textContent = `Share of levels solved within a given number of turns, averaged over the ${h2h.size} games both models have finished without a harness error. The curve ends at the per-level budget of ${T} turns.`;
+})();
+
+// ---------- leaderboard
+const state = {set: 'hard', scope: 'h2h'};
+function renderLB() {
+  const src = state.set === 'hard' ? LB : D.prior.leaderboard;
+  const k = state.scope, ol = document.getElementById('lb');
+  const items = src.rows.map(r => ({...r, s: r[k], se: r[k + '_se']}));
+  if (k === 'h2h' && src.bfs != null) items.push({ref: true, label: 'BFS search', s: src.bfs, se: src.bfs_se});
+  items.sort((a, b) => (b.s ?? -1) - (a.s ?? -1));
+  let rank = 0;
+  ol.innerHTML = items.map(r => {
+    if (r.ref) return `<li class="ref"><span class="rk">–</span><span class="pm R">∅</span><span class="nm">BFS search<small>reference · 200k state expansions, no model</small></span><span class="bar"><i style="width:${r.s * 100}%"></i></span><span class="val">${f3(r.s)}<small>±${f3(r.se)}</small></span></li>`;
+    rank++;
+    const tags = (r.partial && state.set === 'hard' ? `<span class="tg warn" title="Scored on ${r.games} of ${D.games_total} games; the rest are still running or hit harness errors">In progress · ${r.games}/${D.games_total} games</span>` : '');
+    const sub = `${r.agent === 'codex' ? 'Codex CLI' : r.agent === 'claude-code' ? 'Claude Code' : r.agent} · effort ${r.effort} · ${r.solved}/${r.played} levels solved`;
+    return `<li><span class="rk">${rank}</span><span class="pm ${r.mark}" title="${r.provider}">${r.mark}</span><span class="nm">${esc(r.model)}${tags}<small>${esc(sub)}</small></span><span class="bar"><i style="width:${(r.s || 0) * 100}%"></i></span><span class="val">${f3(r.s)}<small>±${f3(r.se)}</small></span></li>`;
+  }).join('');
+  const n = src.h2h_games.length;
+  const dropped = state.set === 'hard' && D.dropped.length
+    ? ` Excluded as solved completely by every model: ${D.dropped.map(d => d.title).join(', ')}.` : '';
+  document.getElementById('lb-note').textContent = (k === 'h2h'
+    ? `Head-to-head: the ${n} games every listed run finished with no harness error. ± is the standard error over games.`
+    : `All games played: each run over every game it finished, with harness-error levels excluded. Runs with different coverage are not directly comparable. ± is the standard error over games.`) + dropped;
+}
+for (const id of ['set-seg', 'scope-seg']) document.getElementById(id).addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  e.currentTarget.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  state[id === 'set-seg' ? 'set' : 'scope'] = b.dataset.v; renderLB();
+});
+if (!D.prior) document.querySelector('#set-seg [data-v="prior"]').remove();
+renderLB();
+
+// ---------- callout
+const leader = D.labels.slice().sort((a, b) => D.beyond[b] - D.beyond[a])[0];
+document.getElementById('beyond-num').innerHTML = `${D.beyond[leader]}<small>levels BFS couldn't solve</small>`;
+document.getElementById('beyond-text').textContent = `${nice(leader)} solved ${D.beyond[leader]} levels that a breadth-first search capped at 200,000 expansions could not, across all ${rowOf(leader).games} games it has finished. ` +
+  D.labels.filter(l => l !== leader).map(l => `${nice(l)} solved ${D.beyond[l]}.`).join(' ') + ' On these levels the search space runs out before enumeration finds a solution.';
+
+// ---------- tiers
+(function tiersChart() {
+  const svg = document.getElementById('tier-svg'), tip = document.getElementById('tier-tip'), card = document.getElementById('tier-card');
+  const tiers = Object.keys(D.tiers), series = [...D.labels, '__bfs'];
+  const W = 820, m = {l: 92, r: 56, t: 6, b: 26}, bh = 12, gap = 2, grp = series.length * (bh + gap) + 22;
+  const H = m.t + m.b + tiers.length * grp; svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const x = v => m.l + v * (W - m.l - m.r);
+  for (const v of [0, .25, .5, .75, 1]) { el('line', {x1: x(v), x2: x(v), y1: m.t, y2: H - m.b, stroke: v ? 'var(--grid)' : 'var(--axis)'}, svg);
+    el('text', {x: x(v), y: H - 8, 'text-anchor': 'middle'}, svg).textContent = v.toFixed(2); }
+  const leg = document.getElementById('tier-legend');
+  series.forEach(s => leg.insertAdjacentHTML('beforeend', `<span><i class="sw box" style="background:${s === '__bfs' ? 'var(--ref)' : colOf(s)}"></i>${s === '__bfs' ? 'BFS reference' : esc(nice(s))}</span>`));
+  tiers.forEach((t, gi) => {
+    const y0 = m.t + gi * grp + 8;
+    el('text', {x: 0, y: y0 + 12, class: 'lbl'}, svg).textContent = `Tier ${t}`;
+    el('text', {x: 0, y: y0 + 28}, svg).textContent = `${D.tiers[t].n} game${D.tiers[t].n > 1 ? 's' : ''}`;
+    series.forEach((s, si) => {
+      const v = s === '__bfs' ? D.tiers[t].bfs : D.tiers[t].scores[s], yy = y0 + si * (bh + gap);
+      const w = Math.max(x(v) - m.l, 1);
+      el('path', {d: `M${m.l} ${yy}h${w - 4}a4 4 0 0 1 4 4v${bh - 8}a4 4 0 0 1 -4 4h${-(w - 4)}z`, fill: s === '__bfs' ? 'var(--ref)' : colOf(s)}, svg);
+      el('text', {x: x(v) + 6, y: yy + bh - 2, class: 'lbl', style: 'font-size:11px'}, svg).textContent = v.toFixed(2);
+      const hr = el('rect', {x: m.l, y: yy - 1, width: W - m.l - m.r, height: bh + gap, fill: 'transparent'}, svg);
+      hr.addEventListener('pointermove', ev => {
+        tip.innerHTML = `<b>Tier ${t}</b><div class="r"><i class="sw box" style="background:${s === '__bfs' ? 'var(--ref)' : colOf(s)}"></i>${s === '__bfs' ? 'BFS reference' : esc(nice(s))}<b style="margin-left:auto;padding-left:12px">${v.toFixed(3)}</b></div>`;
+        const c = card.getBoundingClientRect(); tip.style.left = (ev.clientX - c.left + 14) + 'px'; tip.style.top = (ev.clientY - c.top + 10) + 'px'; tip.style.opacity = 1; });
+      hr.addEventListener('pointerleave', () => tip.style.opacity = 0);
+    });
+  });
+})();
+
+// ---------- cost table
+(function costTable() {
+  const t = document.getElementById('cost-tbl');
+  const ls = D.labels;
+  const mins = l => { const r = rowOf(l); return r.turns * r.turn_s / r.solved / 60; };
+  const line = (name, f) => `<tr><td>${name}</td>${ls.map(l => `<td class="n">${f(l)}</td>`).join('')}</tr>`;
+  t.innerHTML = `<thead><tr><th></th>${ls.map(l => `<th class="n"><span style="display:inline-flex;align-items:center;gap:6px"><i class="sw box" style="background:${colOf(l)}"></i>${esc(nice(l))}</span></th>`).join('')}</tr></thead><tbody>` +
+    line('Median turns per solved level', l => D.median_turns[l]) +
+    line('Output tokens per solved level (incl. thinking)', l => fK(D.tok_solved[l])) +
+    line('Wall-clock per solved level', l => mins(l).toFixed(1) + ' min') +
+    line('Mean seconds per turn', l => rowOf(l).turn_s.toFixed(0) + ' s') +
+    line('Mean efficiency', l => f3(rowOf(l).efficiency)) +
+    line('Ran out of budget', l => D.budget_fails[l]) +
+    line('Gave up', l => D.giveups[l]) +
+    line('Gave up on a level BFS can solve', l => D.false_giveups[l].length) + '</tbody>';
+})();
+
+// ---------- level grid
+(function grid() {
+  const g = document.getElementById('grid'), tip = document.getElementById('grid-tip');
+  let scope = 'h2h';
+  const word = {S: 'solved', x: 'out of budget', g: 'gave up', E: 'harness error', '.': 'not reached'};
+  const draw = () => {
+    const games = D.grid.filter(r => scope === 'all' || h2h.has(r.game)).sort((a, b) => a.tier.localeCompare(b.tier) || a.title.localeCompare(b.title));
+    g.innerHTML = games.map(r => {
+      const line = (who, sw, cells) => `<span class="who">${sw}${who}</span><span class="cells">${cells.map((c, i) => `<i class="c ${c === '.' ? '' : c}" data-t="${esc(r.title)} · level ${i + 1} · ${esc(who)}: ${word[c]}${r.ref[i] ? ` · optimal ${r.ref[i]} moves` : ''}"></i>`).join('')}</span>`;
+      return `<div class="gm"><h4>${esc(r.title)}<span>Tier ${r.tier} · ${r.n} levels</span></h4><div class="rows">` +
+        line('BFS', '<i class="sw box" style="background:var(--ref)"></i>', r.bfs) +
+        D.labels.map(l => line(nice(l) + (r.counted.includes(l) || !(r.cells[l] || []).some(c => c !== '.') ? '' : ' (unscored)'), `<i class="sw box" style="background:${colOf(l)}"></i>`, r.cells[l] || [])).join('') + '</div></div>';
+    }).join('');
+  };
+  g.addEventListener('pointerover', e => { const c = e.target.closest('.c'); if (!c) return; tip.textContent = c.dataset.t; tip.style.opacity = 1; });
+  g.addEventListener('pointermove', e => { tip.style.left = Math.min(e.clientX + 12, innerWidth - tip.offsetWidth - 8) + 'px'; tip.style.top = (e.clientY + 14) + 'px'; });
+  g.addEventListener('pointerout', e => { if (e.target.closest('.c')) tip.style.opacity = 0; });
+  document.getElementById('grid-seg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+    e.currentTarget.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); scope = b.dataset.v; draw(); });
+  draw();
+})();
+
+// ---------- changes
+if (D.prior) {
+  const p = D.prior.leaderboard.rows.slice().sort((a, b) => b.all - a.all);
+  const eff = D.prior.leaderboard.rows.filter(r => r.model === p[0].model).sort((a, b) => b.all - a.all);
+  if (eff.length > 1) document.getElementById('effort-note').textContent = `. On the previous set, ${p[0].model} went from ${f3(eff[eff.length - 1].all)} at ${eff[eff.length - 1].effort} effort to ${f3(eff[0].all)} at ${eff[0].effort}`;
+  document.getElementById('changes-sub').textContent = `On the previous set (${p[0].games} games, levels 1–8) the best run scored ${f3(p[0].all)} (${p[0].label}) and the top two runs were within ${(p[0].all - p[1].all).toFixed(3)} of each other. The set had saturated, so we replaced it.`;
+}
+
+// ---------- system prompt
+document.getElementById('sp').textContent = D.system_prompt;
+document.getElementById('sp-btn').addEventListener('click', e => { const sp = document.getElementById('sp'), open = sp.classList.toggle('clamp');
+  e.target.textContent = open ? 'Show more' : 'Show less'; e.target.setAttribute('aria-expanded', !open); });
+
+// ---------- ceiling
+(function ceiling() {
+  const fg = Object.values(D.false_giveups).flat().length;
+  const minFg = Math.min(...Object.values(D.false_giveups).flat().map(s => +(s.match(/\((\d+)-move/) || [0, 0])[1]));
+  const wide = rows.slice().sort((a, b) => b.games - a.games)[0];
+  const others = D.grid.filter(r => !h2h.has(r.game) && r.counted.includes(wide.label)).map(r => r.scores[wide.label]);
+  const rest = others.reduce((a, b) => a + b, 0) / (others.length || 1), restN = others.length;
+  const items = [
+    `<b>The hard levels are still hard.</b> ${D.unsolved_by_all.length} levels in range were attempted and solved by neither model nor BFS: ${esc(D.unsolved_by_all.slice(0, 8).join(', '))}${D.unsolved_by_all.length > 8 ? ` and ${D.unsolved_by_all.length - 8} more` : ''}.`,
+    `<b>Models give up on solvable levels.</b> ${fg} give-up${fg === 1 ? '' : 's'} came on levels with a known BFS solution, the shortest only ${minFg} moves: ${esc(Object.entries(D.false_giveups).flatMap(([l, xs]) => xs.map(s => `${s.split(' (')[0]} (${nice(l)})`)).join(', '))}.`,
+    `<b>Solutions are long.</b> Mean efficiency is ${D.labels.map(l => `${f3(rowOf(l).efficiency)} for ${esc(nice(l))}`).join(' and ')}, where 1 is optimal. Models spend moves probing the rules before they commit to a plan.`,
+    `<b>The shared games are the easier part so far.</b> ${esc(wide.model)} scores ${f3(wide.h2h)} on the ${h2h.size} head-to-head games and ${f3(rest)} on the ${restN} games outside that set. Expect the scores to drop as the remaining games finish.`,
+  ];
+  document.getElementById('ceiling-list').innerHTML = items.map(i => `<li>${i}</li>`).join('');
+  document.getElementById('fails').innerHTML = D.failures.map(f => `<blockquote><cite>${esc(nice(f.model))} · ${esc(f.game)} level ${f.level + 1} · ${f.turns} turns, ${f.actions} actions${f.gave_up ? ' · gave up' : ''} · final reply</cite>${esc(f.excerpt)}</blockquote>`).join('');
+})();
+
+// ---------- citation
+const bib = `@misc{puzzlebench${D.generated.slice(0, 4)},
+  title  = {PuzzleBench: Frontier Models on Hard PuzzleScript Games, Rules Unseen},
+  author = {Martynov, Oleg},
+  year   = {${D.generated.slice(0, 4)}},
+  note   = {Leaderboard snapshot of ${D.generated.slice(0, 10)}}
+}`;
+document.getElementById('bib').textContent = bib;
+document.getElementById('bib-btn').addEventListener('click', e => {
+  const done = () => { e.target.textContent = 'Copied'; setTimeout(() => e.target.textContent = 'Copy', 1500); };
+  const select = () => { const r = document.createRange(); r.selectNodeContents(document.getElementById('bib')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); e.target.textContent = 'Selected, press Ctrl+C'; };
+  try { navigator.clipboard.writeText(bib).then(done, select); } catch { select(); }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+slug = "stand_off"
+title = "Stand Off"
+author = "Mark Richardson"
+homepage = ""
+tier = "C"
+source = "gist 14a2f967a1978e28e91118126ac22d6a"
+url = "https://www.puzzlescript.net/play.html?p=14a2f967a1978e28e91118126ac22d6a"
+flags = "random"

@@ -1,0 +1,7 @@
+slug = "heroes_of_sokoban_2"
+title = "Heroes of Sokoban II: Monsters"
+author = "Jonah Ostroff"
+homepage = ""
+tier = "B"
+source = "increpare/PuzzleScript src/demo/heroes_of_sokoban_2.txt (engine demo corpus, MIT repo)"
+url = "https://www.puzzlescript.net/play.html?p=6910207"

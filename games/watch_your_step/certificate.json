@@ -1,0 +1,41 @@
+{
+ "slug": "watch_your_step",
+ "title": "Watch Your Step",
+ "generated_at": "2026-10-12T11:37:39+00:00",
+ "params": {
+  "max_expansions": 200000,
+  "max_seconds": 60.0,
+  "algorithm": "bfs"
+ },
+ "n_levels": 1,
+ "metadata": {
+  "title": "Watch Your Step",
+  "author": "Aaron Steed",
+  "homepage": "www.puzzlescript.net",
+  "noaction": false,
+  "noundo": false,
+  "norestart": false,
+  "realtime_interval": null,
+  "flickscreen": null,
+  "zoomscreen": null,
+  "run_rules_on_level_start": false,
+  "require_player_movement": true,
+  "throttle_movement": false
+ },
+ "levels": [
+  {
+   "level": 0,
+   "width": 9,
+   "height": 9,
+   "solved": false,
+   "solution": null,
+   "solution_length": null,
+   "expansions": 190000,
+   "unique_states": 127467,
+   "seconds": 60.085,
+   "exhausted": false,
+   "budget_hit": true
+  }
+ ],
+ "wall_seconds": 60.4
+}

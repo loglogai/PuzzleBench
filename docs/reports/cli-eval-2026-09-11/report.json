@@ -1,0 +1,5919 @@
+{
+  "title": "Frontier CLIs on PuzzleScript",
+  "generated": "2026-09-28T16:16+00:00",
+  "runs": [
+    {
+      "run_id": "eval-claude-opus-5",
+      "label": "claude-opus-5",
+      "meta": {
+        "run_id": "eval-claude-opus-5",
+        "agent": "claude-code",
+        "model": "claude-opus-5",
+        "effort": "high",
+        "mode": "discovery",
+        "budget": {
+          "max_turns": 20,
+          "max_actions": 200,
+          "max_actions_per_turn": 20,
+          "stop_after_consecutive_fails": 3
+        },
+        "levels": "0-7",
+        "games": [
+          "atlas_shrank",
+          "constellationz",
+          "cratopia",
+          "heroes_of_sokoban",
+          "heroes_of_sokoban_2",
+          "heroes_of_sokoban_3",
+          "kettle",
+          "limerick",
+          "microban",
+          "notsnake",
+          "slidings",
+          "sokoban_basic",
+          "take_heart_lass",
+          "zen_puzzle_garden"
+        ],
+        "started_at": "2026-09-11T20:30:36+00:00"
+      }
+    },
+    {
+      "run_id": "eval-codex-gpt-6-astra-max",
+      "label": "gpt-6-astra @max",
+      "meta": {
+        "run_id": "eval-codex-gpt-6-astra-max",
+        "agent": "codex",
+        "model": "gpt-6-astra",
+        "effort": "max",
+        "mode": "discovery",
+        "budget": {
+          "max_turns": 20,
+          "max_actions": 200,
+          "max_actions_per_turn": 20,
+          "stop_after_consecutive_fails": 3
+        },
+        "levels": "0-7",
+        "games": [
+          "atlas_shrank",
+          "constellationz",
+          "cratopia",
+          "heroes_of_sokoban",
+          "heroes_of_sokoban_2",
+          "heroes_of_sokoban_3",
+          "kettle",
+          "limerick",
+          "microban",
+          "notsnake",
+          "slidings",
+          "sokoban_basic",
+          "take_heart_lass",
+          "zen_puzzle_garden"
+        ],
+        "started_at": "2026-09-28T15:09:23+00:00"
+      }
+    },
+    {
+      "run_id": "eval-codex-gpt-6-astra-xhigh",
+      "label": "gpt-6-astra @xhigh",
+      "meta": {
+        "run_id": "eval-codex-gpt-6-astra-xhigh",
+        "agent": "codex",
+        "model": "gpt-6-astra",
+        "effort": "xhigh",
+        "mode": "discovery",
+        "budget": {
+          "max_turns": 20,
+          "max_actions": 200,
+          "max_actions_per_turn": 20,
+          "stop_after_consecutive_fails": 3
+        },
+        "levels": "0-7",
+        "games": [
+          "atlas_shrank",
+          "constellationz",
+          "cratopia",
+          "heroes_of_sokoban",
+          "heroes_of_sokoban_2",
+          "heroes_of_sokoban_3",
+          "kettle",
+          "limerick",
+          "microban",
+          "notsnake",
+          "slidings",
+          "sokoban_basic",
+          "take_heart_lass",
+          "zen_puzzle_garden"
+        ],
+        "started_at": "2026-09-27T14:54:08+00:00"
+      }
+    },
+    {
+      "run_id": "eval-codex-gpt-6-astra",
+      "label": "gpt-6-astra @high",
+      "meta": {
+        "run_id": "eval-codex-gpt-6-astra",
+        "agent": "codex",
+        "model": "gpt-6-astra",
+        "effort": "high",
+        "mode": "discovery",
+        "budget": {
+          "max_turns": 20,
+          "max_actions": 200,
+          "max_actions_per_turn": 20,
+          "stop_after_consecutive_fails": 3
+        },
+        "levels": "0-7",
+        "games": [
+          "atlas_shrank",
+          "constellationz",
+          "cratopia",
+          "heroes_of_sokoban",
+          "heroes_of_sokoban_2",
+          "heroes_of_sokoban_3",
+          "kettle",
+          "limerick",
+          "microban",
+          "notsnake",
+          "slidings",
+          "sokoban_basic",
+          "take_heart_lass",
+          "zen_puzzle_garden"
+        ],
+        "started_at": "2026-09-11T20:30:49+00:00"
+      }
+    },
+    {
+      "run_id": "eval-claude-fable-5-1",
+      "label": "claude-fable-5-1",
+      "meta": {
+        "run_id": "eval-claude-fable-5-1",
+        "agent": "claude-code",
+        "model": "claude-fable-5-1",
+        "effort": "high",
+        "mode": "discovery",
+        "budget": {
+          "max_turns": 20,
+          "max_actions": 200,
+          "max_actions_per_turn": 20,
+          "stop_after_consecutive_fails": 3
+        },
+        "levels": "0-7",
+        "games": [
+          "atlas_shrank",
+          "constellationz",
+          "cratopia",
+          "heroes_of_sokoban",
+          "heroes_of_sokoban_2",
+          "heroes_of_sokoban_3",
+          "kettle",
+          "limerick",
+          "microban",
+          "notsnake",
+          "slidings",
+          "sokoban_basic",
+          "take_heart_lass",
+          "zen_puzzle_garden"
+        ],
+        "started_at": "2026-09-11T21:01:56+00:00"
+      }
+    }
+  ],
+  "headline": [
+    {
+      "run": "eval-claude-opus-5",
+      "model": "claude-opus-5",
+      "games": 14,
+      "clean_games": 14,
+      "score_range": 0.948,
+      "score_clean": 0.948,
+      "benchmark_score": 0.52,
+      "levels_solved": 92,
+      "levels_played": 96,
+      "solve_rate": 0.958,
+      "mean_efficiency": 0.641,
+      "turns": 563,
+      "mean_turn_s": 75.1,
+      "output_tokens": 2633625,
+      "input_tokens": 14372545,
+      "tool_calls": 0,
+      "est_cost_usd": 88.49
+    },
+    {
+      "run": "eval-codex-gpt-6-astra-max",
+      "model": "gpt-6-astra @max",
+      "games": 14,
+      "clean_games": 14,
+      "score_range": 0.976,
+      "score_clean": 0.976,
+      "benchmark_score": 0.525,
+      "levels_solved": 94,
+      "levels_played": 96,
+      "solve_rate": 0.979,
+      "mean_efficiency": 0.656,
+      "turns": 502,
+      "mean_turn_s": 39.1,
+      "output_tokens": 2694660,
+      "input_tokens": 43553313,
+      "tool_calls": 0,
+      "est_cost_usd": 0.0
+    },
+    {
+      "run": "eval-codex-gpt-6-astra-xhigh",
+      "model": "gpt-6-astra @xhigh",
+      "games": 14,
+      "clean_games": 14,
+      "score_range": 0.865,
+      "score_clean": 0.865,
+      "benchmark_score": 0.489,
+      "levels_solved": 84,
+      "levels_played": 92,
+      "solve_rate": 0.913,
+      "mean_efficiency": 0.635,
+      "turns": 568,
+      "mean_turn_s": 29.3,
+      "output_tokens": 2705160,
+      "input_tokens": 61643338,
+      "tool_calls": 0,
+      "est_cost_usd": 0.0
+    },
+    {
+      "run": "eval-codex-gpt-6-astra",
+      "model": "gpt-6-astra @high",
+      "games": 14,
+      "clean_games": 14,
+      "score_range": 0.823,
+      "score_clean": 0.823,
+      "benchmark_score": 0.478,
+      "levels_solved": 81,
+      "levels_played": 92,
+      "solve_rate": 0.88,
+      "mean_efficiency": 0.601,
+      "turns": 618,
+      "mean_turn_s": 18.2,
+      "output_tokens": 279158,
+      "input_tokens": 12190970,
+      "tool_calls": 0,
+      "est_cost_usd": 0.0
+    },
+    {
+      "run": "eval-claude-fable-5-1",
+      "model": "claude-fable-5-1",
+      "games": 14,
+      "clean_games": 14,
+      "score_range": 0.863,
+      "score_clean": 0.863,
+      "benchmark_score": 0.478,
+      "levels_solved": 84,
+      "levels_played": 96,
+      "solve_rate": 0.875,
+      "mean_efficiency": 0.558,
+      "turns": 562,
+      "mean_turn_s": 90.8,
+      "output_tokens": 2064528,
+      "input_tokens": 11386437,
+      "tool_calls": 0,
+      "est_cost_usd": 140.42
+    }
+  ],
+  "tiers": [
+    {
+      "tier": "A",
+      "score": 0.88,
+      "score_full": 0.616,
+      "solved": 16,
+      "played": 18,
+      "model": "claude-fable-5-1"
+    },
+    {
+      "tier": "A",
+      "score": 1.0,
+      "score_full": 0.733,
+      "solved": 18,
+      "played": 18,
+      "model": "claude-opus-5"
+    },
+    {
+      "tier": "A",
+      "score": 0.824,
+      "score_full": 0.638,
+      "solved": 15,
+      "played": 18,
+      "model": "gpt-6-astra @high"
+    },
+    {
+      "tier": "A",
+      "score": 0.889,
+      "score_full": 0.673,
+      "solved": 16,
+      "played": 18,
+      "model": "gpt-6-astra @max"
+    },
+    {
+      "tier": "A",
+      "score": 0.889,
+      "score_full": 0.673,
+      "solved": 16,
+      "played": 18,
+      "model": "gpt-6-astra @xhigh"
+    },
+    {
+      "tier": "B",
+      "score": 0.896,
+      "score_full": 0.339,
+      "solved": 58,
+      "played": 64,
+      "model": "claude-fable-5-1"
+    },
+    {
+      "tier": "B",
+      "score": 0.962,
+      "score_full": 0.351,
+      "solved": 62,
+      "played": 64,
+      "model": "claude-opus-5"
+    },
+    {
+      "tier": "B",
+      "score": 0.826,
+      "score_full": 0.323,
+      "solved": 55,
+      "played": 60,
+      "model": "gpt-6-astra @high"
+    },
+    {
+      "tier": "B",
+      "score": 1.0,
+      "score_full": 0.358,
+      "solved": 64,
+      "played": 64,
+      "model": "gpt-6-astra @max"
+    },
+    {
+      "tier": "B",
+      "score": 0.879,
+      "score_full": 0.33,
+      "solved": 57,
+      "played": 60,
+      "model": "gpt-6-astra @xhigh"
+    },
+    {
+      "tier": "C",
+      "score": 0.759,
+      "score_full": 0.709,
+      "solved": 10,
+      "played": 14,
+      "model": "claude-fable-5-1"
+    },
+    {
+      "tier": "C",
+      "score": 0.861,
+      "score_full": 0.756,
+      "solved": 12,
+      "played": 14,
+      "model": "claude-opus-5"
+    },
+    {
+      "tier": "C",
+      "score": 0.815,
+      "score_full": 0.735,
+      "solved": 11,
+      "played": 14,
+      "model": "gpt-6-astra @high"
+    },
+    {
+      "tier": "C",
+      "score": 1.0,
+      "score_full": 0.821,
+      "solved": 14,
+      "played": 14,
+      "model": "gpt-6-astra @max"
+    },
+    {
+      "tier": "C",
+      "score": 0.806,
+      "score_full": 0.731,
+      "solved": 11,
+      "played": 14,
+      "model": "gpt-6-astra @xhigh"
+    }
+  ],
+  "matrix": [
+    {
+      "game": "atlas_shrank",
+      "tier": "C",
+      "n_levels": 12,
+      "bfs": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "reference": [
+        6,
+        21,
+        33,
+        40,
+        null,
+        33,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "runs": {
+        "claude-opus-5": [
+          {
+            "solved": true,
+            "actions": 6,
+            "turns": 1,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 22,
+            "turns": 5,
+            "efficiency": 0.9111570247933886,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 50,
+            "turns": 7,
+            "efficiency": 0.43560000000000004,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 100,
+            "turns": 8,
+            "efficiency": 0.16000000000000003,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 174,
+            "turns": 20,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 92,
+            "turns": 10,
+            "efficiency": 0.1286625708884688,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": false,
+            "actions": 149,
+            "turns": 19,
+            "efficiency": null,
+            "gave_up": true,
+            "error": null
+          },
+          {
+            "solved": false,
+            "actions": 155,
+            "turns": 19,
+            "efficiency": null,
+            "gave_up": true,
+            "error": null
+          },
+          null,
+          null,
+          null,
+          null
+        ],
+        "gpt-6-astra @max": [
+          {
+            "solved": true,
+            "actions": 7,
+            "turns": 2,
+            "efficiency": 0.7346938775510203,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 22,
+            "turns": 5,
+            "efficiency": 0.9111570247933886,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 44,
+            "turns": 6,
+            "efficiency": 0.5625,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 85,
+            "turns": 13,
+            "efficiency": 0.22145328719723184,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 174,
+            "turns": 13,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 143,
+            "turns": 16,
+            "efficiency": 0.053254437869822494,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 190,
+            "turns": 17,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 170,
+            "turns": 14,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          null,
+          null,
+          null,
+          null
+        ],
+        "gpt-6-astra @xhigh": [
+          {
+            "solved": true,
+            "actions": 7,
+            "turns": 2,
+            "efficiency": 0.7346938775510203,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 34,
+            "turns": 9,
+            "efficiency": 0.3814878892733564,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 41,
+            "turns": 7,
+            "efficiency": 0.6478286734086854,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 95,
+            "turns": 11,
+            "efficiency": 0.17728531855955676,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 190,
+            "turns": 20,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": false,
+            "actions": 173,
+            "turns": 20,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": false,
+            "actions": 162,
+            "turns": 20,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": false,
+            "actions": 187,
+            "turns": 20,
+            "efficiency": null,
+            "gave_up": true,
+            "error": null
+          },
+          null,
+          null,
+          null,
+          null
+        ],
+        "gpt-6-astra @high": [
+          {
+            "solved": true,
+            "actions": 7,
+            "turns": 2,
+            "efficiency": 0.7346938775510203,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 26,
+            "turns": 6,
+            "efficiency": 0.6523668639053255,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 52,
+            "turns": 9,
+            "efficiency": 0.4027366863905325,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 107,
+            "turns": 16,
+            "efficiency": 0.13975019652371384,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": false,
+            "actions": 168,
+            "turns": 20,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 130,
+            "turns": 19,
+            "efficiency": 0.0644378698224852,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": false,
+            "actions": 196,
+            "turns": 20,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": false,
+            "actions": 178,
+            "turns": 19,
+            "efficiency": null,
+            "gave_up": true,
+            "error": null
+          },
+          null,
+          null,
+          null,
+          null
+        ],
+        "claude-fable-5-1": [
+          {
+            "solved": true,
+            "actions": 10,
+            "turns": 1,
+            "efficiency": 0.36,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 37,
+            "turns": 5,
+            "efficiency": 0.32213294375456536,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 53,
+            "turns": 9,
+            "efficiency": 0.3876824492702029,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 130,
+            "turns": 12,
+            "efficiency": 0.09467455621301776,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": false,
+            "actions": 49,
+            "turns": 4,
+            "efficiency": null,
+            "gave_up": true,
+            "error": null
+          },
+          {
+            "solved": false,
+            "actions": 125,
+            "turns": 16,
+            "efficiency": null,
+            "gave_up": true,
+            "error": null
+          },
+          {
+            "solved": false,
+            "actions": 174,
+            "turns": 14,
+            "efficiency": null,
+            "gave_up": true,
+            "error": null
+          },
+          {
+            "solved": false,
+            "actions": 200,
+            "turns": 19,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "scores": {
+        "claude-opus-5": {
+          "range": 0.583,
+          "full": 0.269
+        },
+        "gpt-6-astra @max": {
+          "range": 1.0,
+          "full": 0.462
+        },
+        "gpt-6-astra @xhigh": {
+          "range": 0.417,
+          "full": 0.192
+        },
+        "gpt-6-astra @high": {
+          "range": 0.444,
+          "full": 0.205
+        },
+        "claude-fable-5-1": {
+          "range": 0.278,
+          "full": 0.128
+        }
+      }
+    },
+    {
+      "game": "constellationz",
+      "tier": "B",
+      "n_levels": 11,
+      "bfs": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        true,
+        true,
+        false,
+        true,
+        false
+      ],
+      "reference": [
+        5,
+        5,
+        7,
+        10,
+        11,
+        null,
+        29,
+        22,
+        null,
+        18,
+        null
+      ],
+      "runs": {
+        "claude-opus-5": [
+          {
+            "solved": true,
+            "actions": 5,
+            "turns": 1,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 5,
+            "turns": 1,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 7,
+            "turns": 2,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 19,
+            "turns": 7,
+            "efficiency": 0.27700831024930744,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 15,
+            "turns": 3,
+            "efficiency": 0.5377777777777777,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 83,
+            "turns": 10,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 29,
+            "turns": 2,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 141,
+            "turns": 17,
+            "efficiency": 0.02434485186861828,
+            "gave_up": false,
+            "error": null
+          },
+          null,
+          null,
+          null
+        ],
+        "gpt-6-astra @max": [
+          {
+            "solved": true,
+            "actions": 5,
+            "turns": 1,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 5,
+            "turns": 2,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 7,
+            "turns": 2,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 20,
+            "turns": 5,
+            "efficiency": 0.25,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 13,
+            "turns": 2,
+            "efficiency": 0.7159763313609467,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 30,
+            "turns": 3,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 65,
+            "turns": 7,
+            "efficiency": 0.19905325443786984,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 23,
+            "turns": 2,
+            "efficiency": 0.9149338374291116,
+            "gave_up": false,
+            "error": null
+          },
+          null,
+          null,
+          null
+        ],
+        "gpt-6-astra @xhigh": [
+          {
+            "solved": true,
+            "actions": 5,
+            "turns": 1,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 5,
+            "turns": 2,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 7,
+            "turns": 2,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 19,
+            "turns": 3,
+            "efficiency": 0.27700831024930744,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 13,
+            "turns": 2,
+            "efficiency": 0.7159763313609467,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 30,
+            "turns": 3,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 65,
+            "turns": 7,
+            "efficiency": 0.19905325443786984,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 23,
+            "turns": 2,
+            "efficiency": 0.9149338374291116,
+            "gave_up": false,
+            "error": null
+          },
+          null,
+          null,
+          null
+        ],
+        "gpt-6-astra @high": [
+          {
+            "solved": true,
+            "actions": 5,
+            "turns": 1,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 5,
+            "turns": 1,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 7,
+            "turns": 2,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 20,
+            "turns": 5,
+            "efficiency": 0.25,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 13,
+            "turns": 2,
+            "efficiency": 0.7159763313609467,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 32,
+            "turns": 5,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 120,
+            "turns": 10,
+            "efficiency": 0.058402777777777776,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 23,
+            "turns": 2,
+            "efficiency": 0.9149338374291116,
+            "gave_up": false,
+            "error": null
+          },
+          null,
+          null,
+          null
+        ],
+        "claude-fable-5-1": [
+          {
+            "solved": true,
+            "actions": 5,
+            "turns": 1,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 5,
+            "turns": 1,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 7,
+            "turns": 2,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 25,
+            "turns": 4,
+            "efficiency": 0.16000000000000003,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 21,
+            "turns": 4,
+            "efficiency": 0.2743764172335601,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 145,
+            "turns": 12,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 72,
+            "turns": 5,
+            "efficiency": 0.16222993827160495,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 23,
+            "turns": 2,
+            "efficiency": 0.9149338374291116,
+            "gave_up": false,
+            "error": null
+          },
+          null,
+          null,
+          null
+        ]
+      },
+      "scores": {
+        "claude-opus-5": {
+          "range": 1.0,
+          "full": 0.545
+        },
+        "gpt-6-astra @max": {
+          "range": 1.0,
+          "full": 0.545
+        },
+        "gpt-6-astra @xhigh": {
+          "range": 1.0,
+          "full": 0.545
+        },
+        "gpt-6-astra @high": {
+          "range": 1.0,
+          "full": 0.545
+        },
+        "claude-fable-5-1": {
+          "range": 1.0,
+          "full": 0.545
+        }
+      }
+    },
+    {
+      "game": "cratopia",
+      "tier": "B",
+      "n_levels": 17,
+      "bfs": [
+        true,
+        true,
+        true,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true
+      ],
+      "reference": [
+        23,
+        92,
+        43,
+        null,
+        30,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        17,
+        1,
+        1,
+        1
+      ],
+      "runs": {
+        "claude-opus-5": [
+          {
+            "solved": true,
+            "actions": 26,
+            "turns": 6,
+            "efficiency": 0.7825443786982248,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 143,
+            "turns": 16,
+            "efficiency": 0.41390777055112715,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 126,
+            "turns": 18,
+            "efficiency": 0.11646510456034266,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 183,
+            "turns": 16,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 73,
+            "turns": 12,
+            "efficiency": 0.16888722086695437,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": false,
+            "actions": 128,
+            "turns": 20,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 99,
+            "turns": 10,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 77,
+            "turns": 11,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "gpt-6-astra @max": [
+          {
+            "solved": true,
+            "actions": 25,
+            "turns": 5,
+            "efficiency": 0.8464,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 147,
+            "turns": 15,
+            "efficiency": 0.39168864824841504,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 96,
+            "turns": 11,
+            "efficiency": 0.2006293402777778,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 156,
+            "turns": 12,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 58,
+            "turns": 6,
+            "efficiency": 0.26753864447086806,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 144,
+            "turns": 9,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 97,
+            "turns": 9,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 78,
+            "turns": 10,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "gpt-6-astra @xhigh": [
+          {
+            "solved": true,
+            "actions": 25,
+            "turns": 6,
+            "efficiency": 0.8464,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": false,
+            "actions": 129,
+            "turns": 19,
+            "efficiency": null,
+            "gave_up": true,
+            "error": null
+          },
+          {
+            "solved": false,
+            "actions": 78,
+            "turns": 18,
+            "efficiency": null,
+            "gave_up": true,
+            "error": null
+          },
+          {
+            "solved": false,
+            "actions": 192,
+            "turns": 19,
+            "efficiency": null,
+            "gave_up": true,
+            "error": null
+          },
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "gpt-6-astra @high": [
+          {
+            "solved": true,
+            "actions": 28,
+            "turns": 6,
+            "efficiency": 0.6747448979591836,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": false,
+            "actions": 141,
+            "turns": 20,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": false,
+            "actions": 78,
+            "turns": 20,
+            "efficiency": null,
+            "gave_up": true,
+            "error": null
+          },
+          {
+            "solved": false,
+            "actions": 200,
+            "turns": 20,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "claude-fable-5-1": [
+          {
+            "solved": true,
+            "actions": 24,
+            "turns": 3,
+            "efficiency": 0.9184027777777779,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": false,
+            "actions": 92,
+            "turns": 14,
+            "efficiency": null,
+            "gave_up": true,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 87,
+            "turns": 8,
+            "efficiency": 0.24428590302549874,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 120,
+            "turns": 9,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 87,
+            "turns": 7,
+            "efficiency": 0.11890606420927469,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": false,
+            "actions": 80,
+            "turns": 9,
+            "efficiency": null,
+            "gave_up": true,
+            "error": null
+          },
+          {
+            "solved": false,
+            "actions": 67,
+            "turns": 17,
+            "efficiency": null,
+            "gave_up": true,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 72,
+            "turns": 8,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "scores": {
+        "claude-opus-5": {
+          "range": 0.833,
+          "full": 0.196
+        },
+        "gpt-6-astra @max": {
+          "range": 1.0,
+          "full": 0.235
+        },
+        "gpt-6-astra @xhigh": {
+          "range": 0.028,
+          "full": 0.007
+        },
+        "gpt-6-astra @high": {
+          "range": 0.028,
+          "full": 0.007
+        },
+        "claude-fable-5-1": {
+          "range": 0.583,
+          "full": 0.137
+        }
+      }
+    },
+    {
+      "game": "heroes_of_sokoban",
+      "tier": "B",
+      "n_levels": 22,
+      "bfs": [
+        true,
+        true,
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        false,
+        true,
+        true,
+        true,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        true
+      ],
+      "reference": [
+        8,
+        20,
+        10,
+        null,
+        20,
+        30,
+        33,
+        22,
+        null,
+        11,
+        19,
+        41,
+        null,
+        null,
+        20,
+        null,
+        null,
+        null,
+        null,
+        13,
+        null,
+        10
+      ],
+      "runs": {
+        "claude-opus-5": [
+          {
+            "solved": true,
+            "actions": 8,
+            "turns": 1,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 20,
+            "turns": 2,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 10,
+            "turns": 1,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 54,
+            "turns": 3,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 26,
+            "turns": 2,
+            "efficiency": 0.591715976331361,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 34,
+            "turns": 2,
+            "efficiency": 0.7785467128027681,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 33,
+            "turns": 2,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 38,
+            "turns": 3,
+            "efficiency": 0.33518005540166207,
+            "gave_up": false,
+            "error": null
+          },
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "gpt-6-astra @max": [
+          {
+            "solved": true,
+            "actions": 8,
+            "turns": 1,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 28,
+            "turns": 2,
+            "efficiency": 0.5102040816326531,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 10,
+            "turns": 1,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 40,
+            "turns": 3,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 46,
+            "turns": 4,
+            "efficiency": 0.1890359168241966,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 35,
+            "turns": 4,
+            "efficiency": 0.7346938775510203,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 40,
+            "turns": 5,
+            "efficiency": 0.6806249999999999,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 24,
+            "turns": 3,
+            "efficiency": 0.8402777777777777,
+            "gave_up": false,
+            "error": null
+          },
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "gpt-6-astra @xhigh": [
+          {
+            "solved": true,
+            "actions": 8,
+            "turns": 1,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 24,
+            "turns": 2,
+            "efficiency": 0.6944444444444445,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 10,
+            "turns": 1,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 40,
+            "turns": 3,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 30,
+            "turns": 3,
+            "efficiency": 0.4444444444444444,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 38,
+            "turns": 5,
+            "efficiency": 0.6232686980609419,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 33,
+            "turns": 4,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 24,
+            "turns": 3,
+            "efficiency": 0.8402777777777777,
+            "gave_up": false,
+            "error": null
+          },
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "gpt-6-astra @high": [
+          {
+            "solved": true,
+            "actions": 8,
+            "turns": 1,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 28,
+            "turns": 3,
+            "efficiency": 0.5102040816326531,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 10,
+            "turns": 1,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 54,
+            "turns": 4,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 53,
+            "turns": 4,
+            "efficiency": 0.1423994304022784,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 53,
+            "turns": 6,
+            "efficiency": 0.32039871840512635,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 38,
+            "turns": 6,
+            "efficiency": 0.7541551246537397,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 27,
+            "turns": 3,
+            "efficiency": 0.6639231824417009,
+            "gave_up": false,
+            "error": null
+          },
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "claude-fable-5-1": [
+          {
+            "solved": true,
+            "actions": 8,
+            "turns": 1,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 27,
+            "turns": 4,
+            "efficiency": 0.5486968449931412,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 10,
+            "turns": 1,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 57,
+            "turns": 3,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 41,
+            "turns": 3,
+            "efficiency": 0.23795359904818558,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 51,
+            "turns": 3,
+            "efficiency": 0.34602076124567477,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 57,
+            "turns": 4,
+            "efficiency": 0.33518005540166207,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 36,
+            "turns": 4,
+            "efficiency": 0.37345679012345684,
+            "gave_up": false,
+            "error": null
+          },
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "scores": {
+        "claude-opus-5": {
+          "range": 1.0,
+          "full": 0.142
+        },
+        "gpt-6-astra @max": {
+          "range": 1.0,
+          "full": 0.142
+        },
+        "gpt-6-astra @xhigh": {
+          "range": 1.0,
+          "full": 0.142
+        },
+        "gpt-6-astra @high": {
+          "range": 1.0,
+          "full": 0.142
+        },
+        "claude-fable-5-1": {
+          "range": 1.0,
+          "full": 0.142
+        }
+      }
+    },
+    {
+      "game": "heroes_of_sokoban_2",
+      "tier": "B",
+      "n_levels": 22,
+      "bfs": [
+        false,
+        true,
+        true,
+        true,
+        true,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "reference": [
+        null,
+        31,
+        22,
+        23,
+        21,
+        null,
+        35,
+        19,
+        null,
+        null,
+        null,
+        null,
+        15,
+        28,
+        28,
+        null,
+        null,
+        55,
+        null,
+        null,
+        null,
+        null
+      ],
+      "runs": {
+        "claude-opus-5": [
+          {
+            "solved": true,
+            "actions": 53,
+            "turns": 6,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 33,
+            "turns": 4,
+            "efficiency": 0.8824609733700643,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 26,
+            "turns": 6,
+            "efficiency": 0.7159763313609467,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 31,
+            "turns": 4,
+            "efficiency": 0.5504682622268471,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 21,
+            "turns": 2,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 105,
+            "turns": 10,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 38,
+            "turns": 8,
+            "efficiency": 0.8483379501385041,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 22,
+            "turns": 3,
+            "efficiency": 0.7458677685950413,
+            "gave_up": false,
+            "error": null
+          },
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "gpt-6-astra @max": [
+          {
+            "solved": true,
+            "actions": 51,
+            "turns": 6,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 33,
+            "turns": 4,
+            "efficiency": 0.8824609733700643,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 27,
+            "turns": 5,
+            "efficiency": 0.6639231824417009,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 23,
+            "turns": 2,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 36,
+            "turns": 5,
+            "efficiency": 0.34027777777777785,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 104,
+            "turns": 9,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 78,
+            "turns": 13,
+            "efficiency": 0.20134779750164367,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 22,
+            "turns": 4,
+            "efficiency": 0.7458677685950413,
+            "gave_up": false,
+            "error": null
+          },
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "gpt-6-astra @xhigh": [
+          {
+            "solved": true,
+            "actions": 53,
+            "turns": 6,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 33,
+            "turns": 4,
+            "efficiency": 0.8824609733700643,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 22,
+            "turns": 4,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 30,
+            "turns": 6,
+            "efficiency": 0.5877777777777778,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 38,
+            "turns": 5,
+            "efficiency": 0.3054016620498616,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 84,
+            "turns": 7,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 42,
+            "turns": 6,
+            "efficiency": 0.6944444444444445,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 24,
+            "turns": 7,
+            "efficiency": 0.626736111111111,
+            "gave_up": false,
+            "error": null
+          },
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "gpt-6-astra @high": [
+          {
+            "solved": true,
+            "actions": 49,
+            "turns": 6,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 36,
+            "turns": 6,
+            "efficiency": 0.7415123456790125,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 30,
+            "turns": 7,
+            "efficiency": 0.5377777777777777,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 23,
+            "turns": 4,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 38,
+            "turns": 5,
+            "efficiency": 0.3054016620498616,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 131,
+            "turns": 14,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 61,
+            "turns": 11,
+            "efficiency": 0.32921257726417624,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 24,
+            "turns": 4,
+            "efficiency": 0.626736111111111,
+            "gave_up": false,
+            "error": null
+          },
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "claude-fable-5-1": [
+          {
+            "solved": true,
+            "actions": 50,
+            "turns": 5,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 35,
+            "turns": 4,
+            "efficiency": 0.7844897959183673,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 29,
+            "turns": 6,
+            "efficiency": 0.5755053507728893,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 35,
+            "turns": 5,
+            "efficiency": 0.43183673469387757,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 36,
+            "turns": 4,
+            "efficiency": 0.34027777777777785,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": false,
+            "actions": 193,
+            "turns": 19,
+            "efficiency": null,
+            "gave_up": true,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 82,
+            "turns": 19,
+            "efficiency": 0.1821832242712671,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 22,
+            "turns": 3,
+            "efficiency": 0.7458677685950413,
+            "gave_up": false,
+            "error": null
+          },
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "scores": {
+        "claude-opus-5": {
+          "range": 1.0,
+          "full": 0.142
+        },
+        "gpt-6-astra @max": {
+          "range": 1.0,
+          "full": 0.142
+        },
+        "gpt-6-astra @xhigh": {
+          "range": 1.0,
+          "full": 0.142
+        },
+        "gpt-6-astra @high": {
+          "range": 1.0,
+          "full": 0.142
+        },
+        "claude-fable-5-1": {
+          "range": 0.833,
+          "full": 0.119
+        }
+      }
+    },
+    {
+      "game": "heroes_of_sokoban_3",
+      "tier": "B",
+      "n_levels": 22,
+      "bfs": [
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "reference": [
+        null,
+        28,
+        27,
+        18,
+        20,
+        36,
+        55,
+        null,
+        46,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        9
+      ],
+      "runs": {
+        "claude-opus-5": [
+          {
+            "solved": true,
+            "actions": 32,
+            "turns": 6,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 34,
+            "turns": 5,
+            "efficiency": 0.6782006920415224,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 40,
+            "turns": 8,
+            "efficiency": 0.45562500000000006,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 50,
+            "turns": 10,
+            "efficiency": 0.1296,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": false,
+            "actions": 109,
+            "turns": 20,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 70,
+            "turns": 10,
+            "efficiency": 0.2644897959183673,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 91,
+            "turns": 11,
+            "efficiency": 0.3652940466127279,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 45,
+            "turns": 10,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "gpt-6-astra @max": [
+          {
+            "solved": true,
+            "actions": 53,
+            "turns": 9,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 41,
+            "turns": 5,
+            "efficiency": 0.46638905413444387,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 29,
+            "turns": 9,
+            "efficiency": 0.8668252080856124,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 31,
+            "turns": 6,
+            "efficiency": 0.33714880332986474,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 35,
+            "turns": 5,
+            "efficiency": 0.32653061224489793,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 67,
+            "turns": 9,
+            "efficiency": 0.2887057251058142,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 100,
+            "turns": 14,
+            "efficiency": 0.30250000000000005,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 76,
+            "turns": 7,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "gpt-6-astra @xhigh": [
+          {
+            "solved": true,
+            "actions": 31,
+            "turns": 5,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 71,
+            "turns": 11,
+            "efficiency": 0.15552469748065859,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 32,
+            "turns": 9,
+            "efficiency": 0.7119140625,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 77,
+            "turns": 13,
+            "efficiency": 0.05464665204924945,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 34,
+            "turns": 9,
+            "efficiency": 0.34602076124567477,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 62,
+            "turns": 7,
+            "efficiency": 0.33714880332986474,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 106,
+            "turns": 15,
+            "efficiency": 0.2692239231043076,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 180,
+            "turns": 13,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "gpt-6-astra @high": [
+          {
+            "solved": true,
+            "actions": 63,
+            "turns": 9,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 56,
+            "turns": 8,
+            "efficiency": 0.25,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 44,
+            "turns": 11,
+            "efficiency": 0.3765495867768595,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 55,
+            "turns": 12,
+            "efficiency": 0.10710743801652893,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 60,
+            "turns": 16,
+            "efficiency": 0.1111111111111111,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 99,
+            "turns": 15,
+            "efficiency": 0.1322314049586777,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": false,
+            "actions": 132,
+            "turns": 20,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": false,
+            "actions": 179,
+            "turns": 20,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "claude-fable-5-1": [
+          {
+            "solved": true,
+            "actions": 65,
+            "turns": 12,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 48,
+            "turns": 8,
+            "efficiency": 0.34027777777777785,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 52,
+            "turns": 14,
+            "efficiency": 0.2696005917159764,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": false,
+            "actions": 118,
+            "turns": 20,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": false,
+            "actions": 63,
+            "turns": 14,
+            "efficiency": null,
+            "gave_up": true,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 74,
+            "turns": 12,
+            "efficiency": 0.23666910153396642,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 86,
+            "turns": 19,
+            "efficiency": 0.4090048674959438,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 51,
+            "turns": 11,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "scores": {
+        "claude-opus-5": {
+          "range": 0.861,
+          "full": 0.123
+        },
+        "gpt-6-astra @max": {
+          "range": 1.0,
+          "full": 0.142
+        },
+        "gpt-6-astra @xhigh": {
+          "range": 1.0,
+          "full": 0.142
+        },
+        "gpt-6-astra @high": {
+          "range": 0.583,
+          "full": 0.083
+        },
+        "claude-fable-5-1": {
+          "range": 0.75,
+          "full": 0.107
+        }
+      }
+    },
+    {
+      "game": "kettle",
+      "tier": "B",
+      "n_levels": 11,
+      "bfs": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "reference": [
+        4,
+        2,
+        2,
+        4,
+        5,
+        4,
+        6,
+        6,
+        8,
+        10,
+        10
+      ],
+      "runs": {
+        "claude-opus-5": [
+          {
+            "solved": true,
+            "actions": 4,
+            "turns": 1,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 2,
+            "turns": 1,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 2,
+            "turns": 1,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 4,
+            "turns": 1,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 5,
+            "turns": 2,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 4,
+            "turns": 1,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 6,
+            "turns": 1,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 6,
+            "turns": 1,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          null,
+          null,
+          null
+        ],
+        "gpt-6-astra @max": [
+          {
+            "solved": true,
+            "actions": 4,
+            "turns": 2,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 2,
+            "turns": 2,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 2,
+            "turns": 2,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 4,
+            "turns": 2,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 5,
+            "turns": 3,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 6,
+            "turns": 2,
+            "efficiency": 0.4444444444444444,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 6,
+            "turns": 2,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 6,
+            "turns": 2,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          null,
+          null,
+          null
+        ],
+        "gpt-6-astra @xhigh": [
+          {
+            "solved": true,
+            "actions": 4,
+            "turns": 2,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 2,
+            "turns": 2,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 2,
+            "turns": 2,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 4,
+            "turns": 2,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 5,
+            "turns": 2,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 6,
+            "turns": 2,
+            "efficiency": 0.4444444444444444,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 6,
+            "turns": 2,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 16,
+            "turns": 5,
+            "efficiency": 0.140625,
+            "gave_up": false,
+            "error": null
+          },
+          null,
+          null,
+          null
+        ],
+        "gpt-6-astra @high": [
+          {
+            "solved": true,
+            "actions": 4,
+            "turns": 2,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 2,
+            "turns": 2,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 2,
+            "turns": 2,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 4,
+            "turns": 2,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 5,
+            "turns": 2,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 8,
+            "turns": 3,
+            "efficiency": 0.25,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 6,
+            "turns": 2,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 6,
+            "turns": 2,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          null,
+          null,
+          null
+        ],
+        "claude-fable-5-1": [
+          {
+            "solved": true,
+            "actions": 4,
+            "turns": 2,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 4,
+            "turns": 2,
+            "efficiency": 0.25,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 2,
+            "turns": 1,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 4,
+            "turns": 1,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 5,
+            "turns": 1,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 4,
+            "turns": 1,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 6,
+            "turns": 1,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 8,
+            "turns": 2,
+            "efficiency": 0.5625,
+            "gave_up": false,
+            "error": null
+          },
+          null,
+          null,
+          null
+        ]
+      },
+      "scores": {
+        "claude-opus-5": {
+          "range": 1.0,
+          "full": 0.545
+        },
+        "gpt-6-astra @max": {
+          "range": 1.0,
+          "full": 0.545
+        },
+        "gpt-6-astra @xhigh": {
+          "range": 1.0,
+          "full": 0.545
+        },
+        "gpt-6-astra @high": {
+          "range": 1.0,
+          "full": 0.545
+        },
+        "claude-fable-5-1": {
+          "range": 1.0,
+          "full": 0.545
+        }
+      }
+    },
+    {
+      "game": "limerick",
+      "tier": "B",
+      "n_levels": 10,
+      "bfs": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        true,
+        false
+      ],
+      "reference": [
+        19,
+        null,
+        null,
+        null,
+        null,
+        23,
+        null,
+        null,
+        42,
+        null
+      ],
+      "runs": {
+        "claude-opus-5": [
+          {
+            "solved": true,
+            "actions": 19,
+            "turns": 3,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 55,
+            "turns": 4,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 39,
+            "turns": 5,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 38,
+            "turns": 5,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 27,
+            "turns": 2,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 23,
+            "turns": 2,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 64,
+            "turns": 4,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 31,
+            "turns": 2,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          null,
+          null
+        ],
+        "gpt-6-astra @max": [
+          {
+            "solved": true,
+            "actions": 19,
+            "turns": 4,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 35,
+            "turns": 5,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 35,
+            "turns": 4,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 34,
+            "turns": 3,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 34,
+            "turns": 3,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 23,
+            "turns": 2,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 66,
+            "turns": 4,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 30,
+            "turns": 3,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          null,
+          null
+        ],
+        "gpt-6-astra @xhigh": [
+          {
+            "solved": true,
+            "actions": 19,
+            "turns": 3,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 49,
+            "turns": 5,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 41,
+            "turns": 5,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 35,
+            "turns": 4,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 37,
+            "turns": 5,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 24,
+            "turns": 4,
+            "efficiency": 0.9184027777777779,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 71,
+            "turns": 11,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 32,
+            "turns": 4,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          null,
+          null
+        ],
+        "gpt-6-astra @high": [
+          {
+            "solved": true,
+            "actions": 19,
+            "turns": 3,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 53,
+            "turns": 5,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 60,
+            "turns": 6,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 40,
+            "turns": 5,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 49,
+            "turns": 6,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 28,
+            "turns": 4,
+            "efficiency": 0.6747448979591836,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 78,
+            "turns": 8,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 34,
+            "turns": 5,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          null,
+          null
+        ],
+        "claude-fable-5-1": [
+          {
+            "solved": true,
+            "actions": 19,
+            "turns": 1,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 145,
+            "turns": 9,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 56,
+            "turns": 4,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 41,
+            "turns": 3,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 29,
+            "turns": 2,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 43,
+            "turns": 3,
+            "efficiency": 0.28610059491617085,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 65,
+            "turns": 5,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 46,
+            "turns": 3,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          null,
+          null
+        ]
+      },
+      "scores": {
+        "claude-opus-5": {
+          "range": 1.0,
+          "full": 0.655
+        },
+        "gpt-6-astra @max": {
+          "range": 1.0,
+          "full": 0.655
+        },
+        "gpt-6-astra @xhigh": {
+          "range": 1.0,
+          "full": 0.655
+        },
+        "gpt-6-astra @high": {
+          "range": 1.0,
+          "full": 0.655
+        },
+        "claude-fable-5-1": {
+          "range": 1.0,
+          "full": 0.655
+        }
+      }
+    },
+    {
+      "game": "microban",
+      "tier": "A",
+      "n_levels": 10,
+      "bfs": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "reference": [
+        33,
+        16,
+        41,
+        23,
+        null,
+        null,
+        null,
+        97,
+        30,
+        89
+      ],
+      "runs": {
+        "claude-opus-5": [
+          {
+            "solved": true,
+            "actions": 33,
+            "turns": 2,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 16,
+            "turns": 1,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 41,
+            "turns": 3,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 38,
+            "turns": 3,
+            "efficiency": 0.36634349030470914,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 33,
+            "turns": 2,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 113,
+            "turns": 6,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 34,
+            "turns": 2,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 133,
+            "turns": 7,
+            "efficiency": 0.5319124879868845,
+            "gave_up": false,
+            "error": null
+          },
+          null,
+          null
+        ],
+        "gpt-6-astra @max": [
+          {
+            "solved": true,
+            "actions": 35,
+            "turns": 2,
+            "efficiency": 0.8889795918367347,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 16,
+            "turns": 1,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 43,
+            "turns": 3,
+            "efficiency": 0.9091400757166036,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 23,
+            "turns": 2,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 27,
+            "turns": 2,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 111,
+            "turns": 6,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 30,
+            "turns": 2,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 107,
+            "turns": 6,
+            "efficiency": 0.8218184994322648,
+            "gave_up": false,
+            "error": null
+          },
+          null,
+          null
+        ],
+        "gpt-6-astra @xhigh": [
+          {
+            "solved": true,
+            "actions": 33,
+            "turns": 2,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 16,
+            "turns": 1,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 59,
+            "turns": 4,
+            "efficiency": 0.48290721057167485,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 37,
+            "turns": 2,
+            "efficiency": 0.3864134404674945,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 29,
+            "turns": 2,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 111,
+            "turns": 6,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 32,
+            "turns": 2,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 105,
+            "turns": 6,
+            "efficiency": 0.8534240362811792,
+            "gave_up": false,
+            "error": null
+          },
+          null,
+          null
+        ],
+        "gpt-6-astra @high": [
+          {
+            "solved": true,
+            "actions": 33,
+            "turns": 2,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 16,
+            "turns": 1,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 65,
+            "turns": 4,
+            "efficiency": 0.3978698224852071,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 23,
+            "turns": 2,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 31,
+            "turns": 2,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 111,
+            "turns": 6,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 30,
+            "turns": 2,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 121,
+            "turns": 7,
+            "efficiency": 0.642647360152995,
+            "gave_up": false,
+            "error": null
+          },
+          null,
+          null
+        ],
+        "claude-fable-5-1": [
+          {
+            "solved": false,
+            "actions": 20,
+            "turns": 4,
+            "efficiency": null,
+            "gave_up": true,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 16,
+            "turns": 1,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 41,
+            "turns": 3,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 62,
+            "turns": 4,
+            "efficiency": 0.13761706555671177,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 33,
+            "turns": 2,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 113,
+            "turns": 6,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 30,
+            "turns": 2,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 119,
+            "turns": 6,
+            "efficiency": 0.6644304780735824,
+            "gave_up": false,
+            "error": null
+          },
+          null,
+          null
+        ]
+      },
+      "scores": {
+        "claude-opus-5": {
+          "range": 1.0,
+          "full": 0.655
+        },
+        "gpt-6-astra @max": {
+          "range": 1.0,
+          "full": 0.655
+        },
+        "gpt-6-astra @xhigh": {
+          "range": 1.0,
+          "full": 0.655
+        },
+        "gpt-6-astra @high": {
+          "range": 1.0,
+          "full": 0.655
+        },
+        "claude-fable-5-1": {
+          "range": 0.972,
+          "full": 0.636
+        }
+      }
+    },
+    {
+      "game": "notsnake",
+      "tier": "C",
+      "n_levels": 1,
+      "bfs": [
+        false
+      ],
+      "reference": [
+        null
+      ],
+      "runs": {
+        "claude-opus-5": [
+          {
+            "solved": true,
+            "actions": 45,
+            "turns": 10,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          }
+        ],
+        "gpt-6-astra @max": [
+          {
+            "solved": true,
+            "actions": 40,
+            "turns": 4,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          }
+        ],
+        "gpt-6-astra @xhigh": [
+          {
+            "solved": true,
+            "actions": 42,
+            "turns": 6,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          }
+        ],
+        "gpt-6-astra @high": [
+          {
+            "solved": true,
+            "actions": 43,
+            "turns": 5,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          }
+        ],
+        "claude-fable-5-1": [
+          {
+            "solved": true,
+            "actions": 74,
+            "turns": 7,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          }
+        ]
+      },
+      "scores": {
+        "claude-opus-5": {
+          "range": 1.0,
+          "full": 1.0
+        },
+        "gpt-6-astra @max": {
+          "range": 1.0,
+          "full": 1.0
+        },
+        "gpt-6-astra @xhigh": {
+          "range": 1.0,
+          "full": 1.0
+        },
+        "gpt-6-astra @high": {
+          "range": 1.0,
+          "full": 1.0
+        },
+        "claude-fable-5-1": {
+          "range": 1.0,
+          "full": 1.0
+        }
+      }
+    },
+    {
+      "game": "slidings",
+      "tier": "A",
+      "n_levels": 11,
+      "bfs": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "reference": [
+        5,
+        6,
+        8,
+        7,
+        11,
+        13,
+        15,
+        14,
+        12,
+        11,
+        17
+      ],
+      "runs": {
+        "claude-opus-5": [
+          {
+            "solved": true,
+            "actions": 11,
+            "turns": 7,
+            "efficiency": 0.20661157024793386,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 8,
+            "turns": 3,
+            "efficiency": 0.5625,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 19,
+            "turns": 6,
+            "efficiency": 0.17728531855955676,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 9,
+            "turns": 3,
+            "efficiency": 0.6049382716049383,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 11,
+            "turns": 2,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 15,
+            "turns": 3,
+            "efficiency": 0.7511111111111112,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 45,
+            "turns": 5,
+            "efficiency": 0.1111111111111111,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 25,
+            "turns": 5,
+            "efficiency": 0.31360000000000005,
+            "gave_up": false,
+            "error": null
+          },
+          null,
+          null,
+          null
+        ],
+        "gpt-6-astra @max": [
+          {
+            "solved": true,
+            "actions": 14,
+            "turns": 5,
+            "efficiency": 0.12755102040816327,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 6,
+            "turns": 5,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 16,
+            "turns": 4,
+            "efficiency": 0.25,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 13,
+            "turns": 3,
+            "efficiency": 0.28994082840236685,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": false,
+            "actions": 55,
+            "turns": 11,
+            "efficiency": null,
+            "gave_up": true,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 17,
+            "turns": 5,
+            "efficiency": 0.5847750865051903,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": false,
+            "actions": 35,
+            "turns": 11,
+            "efficiency": null,
+            "gave_up": true,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 42,
+            "turns": 8,
+            "efficiency": 0.1111111111111111,
+            "gave_up": false,
+            "error": null
+          },
+          null,
+          null,
+          null
+        ],
+        "gpt-6-astra @xhigh": [
+          {
+            "solved": true,
+            "actions": 12,
+            "turns": 4,
+            "efficiency": 0.17361111111111113,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 17,
+            "turns": 6,
+            "efficiency": 0.12456747404844293,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 15,
+            "turns": 5,
+            "efficiency": 0.28444444444444444,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 14,
+            "turns": 4,
+            "efficiency": 0.25,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": false,
+            "actions": 27,
+            "turns": 11,
+            "efficiency": null,
+            "gave_up": true,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 38,
+            "turns": 10,
+            "efficiency": 0.11703601108033242,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": false,
+            "actions": 55,
+            "turns": 13,
+            "efficiency": null,
+            "gave_up": true,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 49,
+            "turns": 11,
+            "efficiency": 0.08163265306122448,
+            "gave_up": false,
+            "error": null
+          },
+          null,
+          null,
+          null
+        ],
+        "gpt-6-astra @high": [
+          {
+            "solved": true,
+            "actions": 9,
+            "turns": 3,
+            "efficiency": 0.308641975308642,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 6,
+            "turns": 5,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 15,
+            "turns": 4,
+            "efficiency": 0.28444444444444444,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": false,
+            "actions": 32,
+            "turns": 10,
+            "efficiency": null,
+            "gave_up": true,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 20,
+            "turns": 4,
+            "efficiency": 0.30250000000000005,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 20,
+            "turns": 7,
+            "efficiency": 0.42250000000000004,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": false,
+            "actions": 47,
+            "turns": 9,
+            "efficiency": null,
+            "gave_up": true,
+            "error": null
+          },
+          {
+            "solved": false,
+            "actions": 34,
+            "turns": 12,
+            "efficiency": null,
+            "gave_up": true,
+            "error": null
+          },
+          null,
+          null,
+          null
+        ],
+        "claude-fable-5-1": [
+          {
+            "solved": true,
+            "actions": 12,
+            "turns": 4,
+            "efficiency": 0.17361111111111113,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 9,
+            "turns": 6,
+            "efficiency": 0.4444444444444444,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 9,
+            "turns": 4,
+            "efficiency": 0.7901234567901234,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 7,
+            "turns": 1,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 21,
+            "turns": 4,
+            "efficiency": 0.2743764172335601,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 13,
+            "turns": 4,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 94,
+            "turns": 9,
+            "efficiency": 0.02546401086464464,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 67,
+            "turns": 13,
+            "efficiency": 0.04366228558699042,
+            "gave_up": false,
+            "error": null
+          },
+          null,
+          null,
+          null
+        ]
+      },
+      "scores": {
+        "claude-opus-5": {
+          "range": 1.0,
+          "full": 0.545
+        },
+        "gpt-6-astra @max": {
+          "range": 0.667,
+          "full": 0.364
+        },
+        "gpt-6-astra @xhigh": {
+          "range": 0.667,
+          "full": 0.364
+        },
+        "gpt-6-astra @high": {
+          "range": 0.472,
+          "full": 0.258
+        },
+        "claude-fable-5-1": {
+          "range": 1.0,
+          "full": 0.545
+        }
+      }
+    },
+    {
+      "game": "sokoban_basic",
+      "tier": "A",
+      "n_levels": 2,
+      "bfs": [
+        true,
+        true
+      ],
+      "reference": [
+        33,
+        16
+      ],
+      "runs": {
+        "claude-opus-5": [
+          {
+            "solved": true,
+            "actions": 43,
+            "turns": 6,
+            "efficiency": 0.588967009194159,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 16,
+            "turns": 1,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          }
+        ],
+        "gpt-6-astra @max": [
+          {
+            "solved": true,
+            "actions": 33,
+            "turns": 2,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 16,
+            "turns": 1,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          }
+        ],
+        "gpt-6-astra @xhigh": [
+          {
+            "solved": true,
+            "actions": 33,
+            "turns": 2,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 16,
+            "turns": 1,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          }
+        ],
+        "gpt-6-astra @high": [
+          {
+            "solved": true,
+            "actions": 33,
+            "turns": 2,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 16,
+            "turns": 1,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          }
+        ],
+        "claude-fable-5-1": [
+          {
+            "solved": false,
+            "actions": 0,
+            "turns": 1,
+            "efficiency": null,
+            "gave_up": true,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 16,
+            "turns": 1,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          }
+        ]
+      },
+      "scores": {
+        "claude-opus-5": {
+          "range": 1.0,
+          "full": 1.0
+        },
+        "gpt-6-astra @max": {
+          "range": 1.0,
+          "full": 1.0
+        },
+        "gpt-6-astra @xhigh": {
+          "range": 1.0,
+          "full": 1.0
+        },
+        "gpt-6-astra @high": {
+          "range": 1.0,
+          "full": 1.0
+        },
+        "claude-fable-5-1": {
+          "range": 0.667,
+          "full": 0.667
+        }
+      }
+    },
+    {
+      "game": "take_heart_lass",
+      "tier": "B",
+      "n_levels": 12,
+      "bfs": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        true,
+        true,
+        true,
+        false
+      ],
+      "reference": [
+        3,
+        9,
+        8,
+        8,
+        27,
+        13,
+        17,
+        null,
+        15,
+        15,
+        13,
+        null
+      ],
+      "runs": {
+        "claude-opus-5": [
+          {
+            "solved": true,
+            "actions": 3,
+            "turns": 1,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 21,
+            "turns": 4,
+            "efficiency": 0.18367346938775508,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 42,
+            "turns": 7,
+            "efficiency": 0.03628117913832199,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 48,
+            "turns": 14,
+            "efficiency": 0.027777777777777776,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 49,
+            "turns": 6,
+            "efficiency": 0.3036234902124114,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 98,
+            "turns": 10,
+            "efficiency": 0.01759683465222824,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 34,
+            "turns": 5,
+            "efficiency": 0.25,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 24,
+            "turns": 3,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          null,
+          null,
+          null,
+          null
+        ],
+        "gpt-6-astra @max": [
+          {
+            "solved": true,
+            "actions": 3,
+            "turns": 1,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 18,
+            "turns": 3,
+            "efficiency": 0.25,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 14,
+            "turns": 5,
+            "efficiency": 0.32653061224489793,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 18,
+            "turns": 3,
+            "efficiency": 0.19753086419753085,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 29,
+            "turns": 5,
+            "efficiency": 0.8668252080856124,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 31,
+            "turns": 4,
+            "efficiency": 0.1758584807492196,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 20,
+            "turns": 4,
+            "efficiency": 0.7224999999999999,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 47,
+            "turns": 8,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          null,
+          null,
+          null,
+          null
+        ],
+        "gpt-6-astra @xhigh": [
+          {
+            "solved": true,
+            "actions": 3,
+            "turns": 1,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 9,
+            "turns": 2,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 12,
+            "turns": 5,
+            "efficiency": 0.4444444444444444,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 24,
+            "turns": 6,
+            "efficiency": 0.1111111111111111,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 29,
+            "turns": 5,
+            "efficiency": 0.8668252080856124,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 50,
+            "turns": 6,
+            "efficiency": 0.06760000000000001,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 24,
+            "turns": 5,
+            "efficiency": 0.5017361111111112,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 46,
+            "turns": 8,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          null,
+          null,
+          null,
+          null
+        ],
+        "gpt-6-astra @high": [
+          {
+            "solved": true,
+            "actions": 3,
+            "turns": 1,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 19,
+            "turns": 4,
+            "efficiency": 0.22437673130193903,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 17,
+            "turns": 3,
+            "efficiency": 0.22145328719723184,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 35,
+            "turns": 6,
+            "efficiency": 0.05224489795918367,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 54,
+            "turns": 6,
+            "efficiency": 0.25,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 54,
+            "turns": 7,
+            "efficiency": 0.05795610425240054,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 25,
+            "turns": 5,
+            "efficiency": 0.4624000000000001,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 81,
+            "turns": 10,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          null,
+          null,
+          null,
+          null
+        ],
+        "claude-fable-5-1": [
+          {
+            "solved": true,
+            "actions": 3,
+            "turns": 1,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 26,
+            "turns": 6,
+            "efficiency": 0.11982248520710058,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 8,
+            "turns": 2,
+            "efficiency": 1.0,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 30,
+            "turns": 8,
+            "efficiency": 0.07111111111111111,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 69,
+            "turns": 6,
+            "efficiency": 0.15311909262759926,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 15,
+            "turns": 2,
+            "efficiency": 0.7511111111111112,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 41,
+            "turns": 5,
+            "efficiency": 0.17192147531231408,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 25,
+            "turns": 4,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "scores": {
+        "claude-opus-5": {
+          "range": 1.0,
+          "full": 0.462
+        },
+        "gpt-6-astra @max": {
+          "range": 1.0,
+          "full": 0.462
+        },
+        "gpt-6-astra @xhigh": {
+          "range": 1.0,
+          "full": 0.462
+        },
+        "gpt-6-astra @high": {
+          "range": 1.0,
+          "full": 0.462
+        },
+        "claude-fable-5-1": {
+          "range": 1.0,
+          "full": 0.462
+        }
+      }
+    },
+    {
+      "game": "zen_puzzle_garden",
+      "tier": "C",
+      "n_levels": 5,
+      "bfs": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "reference": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "runs": {
+        "claude-opus-5": [
+          {
+            "solved": true,
+            "actions": 43,
+            "turns": 4,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 50,
+            "turns": 5,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 53,
+            "turns": 3,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 38,
+            "turns": 3,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 76,
+            "turns": 5,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          }
+        ],
+        "gpt-6-astra @max": [
+          {
+            "solved": true,
+            "actions": 65,
+            "turns": 6,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 46,
+            "turns": 5,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 53,
+            "turns": 3,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 34,
+            "turns": 2,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 42,
+            "turns": 3,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          }
+        ],
+        "gpt-6-astra @xhigh": [
+          {
+            "solved": true,
+            "actions": 72,
+            "turns": 7,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 50,
+            "turns": 6,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 53,
+            "turns": 7,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 34,
+            "turns": 5,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 43,
+            "turns": 5,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          }
+        ],
+        "gpt-6-astra @high": [
+          {
+            "solved": true,
+            "actions": 58,
+            "turns": 5,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 50,
+            "turns": 6,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 61,
+            "turns": 7,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 42,
+            "turns": 5,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 41,
+            "turns": 5,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          }
+        ],
+        "claude-fable-5-1": [
+          {
+            "solved": true,
+            "actions": 96,
+            "turns": 5,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 50,
+            "turns": 3,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 110,
+            "turns": 7,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 52,
+            "turns": 3,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          },
+          {
+            "solved": true,
+            "actions": 52,
+            "turns": 3,
+            "efficiency": null,
+            "gave_up": false,
+            "error": null
+          }
+        ]
+      },
+      "scores": {
+        "claude-opus-5": {
+          "range": 1.0,
+          "full": 1.0
+        },
+        "gpt-6-astra @max": {
+          "range": 1.0,
+          "full": 1.0
+        },
+        "gpt-6-astra @xhigh": {
+          "range": 1.0,
+          "full": 1.0
+        },
+        "gpt-6-astra @high": {
+          "range": 1.0,
+          "full": 1.0
+        },
+        "claude-fable-5-1": {
+          "range": 1.0,
+          "full": 1.0
+        }
+      }
+    }
+  ],
+  "failures": [
+    {
+      "model": "claude-opus-5",
+      "game": "atlas_shrank",
+      "level": 6,
+      "turns": 19,
+      "actions": 149,
+      "gave_up": true,
+      "excerpt": "VERY switch on the level is covered simultaneously (a crate OR the player standing on it counts). The instant the doors open, gravity resolves, crates fall off the switches, and the doors close again in the same turn \u2014 so doors are effectively only passable by objects FALLING through them during that single resolution. Doors never stay open for walking.\n- Consequence: plan the whole level as \"arrange crates/player in the right columns, then cover the last switch\". Tiles above solid wall (not above a door) let the player survive a drop in place. A player standing on a switch can trigger the drop and ride down that column, and a carried crate falls with him and stays overhead.\n\nACTIONS: giveup"
+    },
+    {
+      "model": "claude-opus-5",
+      "game": "atlas_shrank",
+      "level": 7,
+      "turns": 19,
+      "actions": 155,
+      "gave_up": true,
+      "excerpt": "walls on all four sides.\n\nWith 45 actions and 2 turns left (a full replay needs ~100), the level can't be recovered.\n\nNOTES: L8 lessons for future levels \u2014 side-view gravity puzzler: no jumping; climb 1-high ledges (walls too) only when a push is blocked; `action` grabs the crate directly in front at feet level (needs free space above the player's head) and places it in front, stacking on top if the front cell is occupied; unsupported placed crates fall; switches need a crate resting on them (standing is not enough). Plan crate budgets carefully BEFORE spending them: count the crates needed on the far side of a one-way drop, since a fall into a lower region is irreversible.\n\nACTIONS: giveup"
+    },
+    {
+      "model": "claude-opus-5",
+      "game": "cratopia",
+      "level": 5,
+      "turns": 20,
+      "actions": 128,
+      "gave_up": false,
+      "excerpt": "rops a crate that falls down that column and lands on the first obstacle (including the player's head); action exits. No jump, no \"down\" drop-through, no crate removal. Moving into a crate pushes it one cell if the far side is free; if the crate is blocked (wall/crate) AND the cells above the crate and above the player are free, the player climbs on top. You CANNOT step up onto terrain (grass) \u2014 only onto crates. Crates and player fall when unsupported; stacks collapse one cell when the bottom crate is pushed out. Key lesson: filling a shaft to make a bridge is irreversible, so never fill a shaft you later need to fall through.\n\nACTIONS: right down down down down action left left right right"
+    },
+    {
+      "model": "gpt-6-astra @max",
+      "game": "slidings",
+      "level": 4,
+      "turns": 11,
+      "actions": 55,
+      "gave_up": true,
+      "excerpt": "The target requires at least eight slides under the observed rules, but the eighth slide resets the level.\nACTIONS: giveup"
+    },
+    {
+      "model": "gpt-6-astra @max",
+      "game": "slidings",
+      "level": 6,
+      "turns": 11,
+      "actions": 35,
+      "gave_up": true,
+      "excerpt": "Two balls must enter the left chamber to stop one in column 2. That requires eight slides, plus a ninth to reach the target\u2014but the ninth resets the level.\nACTIONS: giveup"
+    },
+    {
+      "model": "gpt-6-astra @xhigh",
+      "game": "atlas_shrank",
+      "level": 5,
+      "turns": 20,
+      "actions": 173,
+      "gave_up": false,
+      "excerpt": "I\u2019ll test whether the doorway crate holds the doors open, then use the switch crate as the final step.\nNOTES: Walking under a low ceiling leaves the carried crate behind. Players also activate switches. Lifting requires facing the crate and clear space overhead.\nACTIONS: left left left left action right right right right right left right"
+    },
+    {
+      "model": "gpt-6-astra @xhigh",
+      "game": "atlas_shrank",
+      "level": 6,
+      "turns": 20,
+      "actions": 162,
+      "gave_up": false,
+      "excerpt": "I\u2019ll try retrieving the last upper crate to help clear the lower passage.\nNOTES: Left/right automatically climb one-cell ledges. Activating all three switches opens the trapdoors, but the lower doorway closes again after the switches empty.\nACTIONS: right right right right right right right right right right right action left left left left left left left left"
+    },
+    {
+      "model": "gpt-6-astra @xhigh",
+      "game": "atlas_shrank",
+      "level": 7,
+      "turns": 20,
+      "actions": 187,
+      "gave_up": true,
+      "excerpt": "I stranded this attempt below the exit with insufficient support and too little budget to recover.\nNOTES: Movable crates slide when walked into; brace them against obstacles to make climbable steps. Reserve crates for the final exit ledge.\nACTIONS: giveup"
+    },
+    {
+      "model": "gpt-6-astra @high",
+      "game": "atlas_shrank",
+      "level": 4,
+      "turns": 20,
+      "actions": 168,
+      "gave_up": false,
+      "excerpt": "I\u2019ll reposition the crates beneath the open side of the overhang so I can approach the upper staircase.\nACTIONS: action right action left left left action left right action right right right action left left right action right left"
+    },
+    {
+      "model": "gpt-6-astra @high",
+      "game": "atlas_shrank",
+      "level": 6,
+      "turns": 20,
+      "actions": 196,
+      "gave_up": false,
+      "excerpt": "I\u2019ll use the spare crate to reopen the doors, then try the left passage and lower corridor.\nACTIONS: left left left left action left left left right right action right right action right right right right right right"
+    },
+    {
+      "model": "gpt-6-astra @high",
+      "game": "atlas_shrank",
+      "level": 7,
+      "turns": 19,
+      "actions": 178,
+      "gave_up": true,
+      "excerpt": "I used too much of the budget learning the mechanics. Completing the switch staircase and reaching the exit now requires more than the remaining 22 actions.\nACTIONS: giveup"
+    },
+    {
+      "model": "claude-fable-5-1",
+      "game": "atlas_shrank",
+      "level": 4,
+      "turns": 4,
+      "actions": 49,
+      "gave_up": true,
+      "excerpt": "crates than exist (2 reachable), and the left cavern is sealed by walls. Covering both switches and standing on switches/doors doesn't complete the level either.\n\nNOTES: Atlas Shrank mechanics: gravity platformer. up/down do nothing. Walking into single crate pushes it; if push fails (chain/blocked), you climb onto it (landing cell must be empty). action facing a crate lifts it overhead (needs empty cell above player); moving under a low ceiling makes the carried crate fall behind you. action again drops it in front (stacks if occupied). Crates fall. Switches open doors permanently. Win = reach exit; n-high step needs n(n+1)/2 crates. L5 judged impossible (exit sealed off).\n\nACTIONS: giveup"
+    },
+    {
+      "model": "claude-fable-5-1",
+      "game": "atlas_shrank",
+      "level": 5,
+      "turns": 16,
+      "actions": 125,
+      "gave_up": true,
+      "excerpt": "rates (6) against what the level needs under these mechanics (7: 3 for the column, 1 switch, 2 pocket, 1 step in the left region), and with only 75 actions left (a restart plus full solution would need more), this can't be completed.\n\nNOTES: Atlas Shrank: side-view; player and crates have gravity. Pushing a blocked crate/wall \u2192 climb onto it. Open doors = air; closed = solid. Only a crate on switch opens doors. Lift takes top crate of crate-stack in front (front must be crate; cell above player must be free). Drop moves held crate to head-level-front cell then falls (stacks). Walking toward a crate sets facing. Plan resource counts carefully before committing crates to pits.\n\nACTIONS: giveup"
+    },
+    {
+      "model": "claude-fable-5-1",
+      "game": "atlas_shrank",
+      "level": 6,
+      "turns": 14,
+      "actions": 174,
+      "gave_up": true,
+      "excerpt": "The door at (8,7) turned out to be closed (doors only stay open while switches are held), and the crate can't be lifted here because there's no room above the player. With only 26 actions left there's no way to recover.\n\nNOTES: Atlas Shrank: gravity for player+crates (instant, incl. walking off ledges). No up-move. Moving into a crate pushes it; if push blocked, player climbs on top (needs free cell above crate). action = pick up crate in front (needs free cell above player, crate held overhead) / drop in front. Player on a switch presses it. Doors open ONLY while all switches held; things on switches over doors fall, closing doors again \u2014 plan for that.\n\nACTIONS: giveup"
+    }
+  ],
+  "findings": [
+    {
+      "model": "claude-opus-5",
+      "budget_fails": [
+        "cratopia L6",
+        "heroes_of_sokoban_3 L5"
+      ],
+      "giveups": [
+        "atlas_shrank L7",
+        "atlas_shrank L8"
+      ],
+      "false_giveups": [],
+      "beyond_search": [
+        "atlas_shrank L5",
+        "constellationz L6",
+        "cratopia L4",
+        "cratopia L7",
+        "cratopia L8",
+        "heroes_of_sokoban L4",
+        "heroes_of_sokoban_2 L1",
+        "heroes_of_sokoban_2 L6",
+        "heroes_of_sokoban_3 L1",
+        "heroes_of_sokoban_3 L8",
+        "limerick L2",
+        "limerick L3",
+        "limerick L4",
+        "limerick L5",
+        "limerick L7",
+        "limerick L8",
+        "microban L5",
+        "microban L6",
+        "microban L7",
+        "notsnake L1",
+        "take_heart_lass L8",
+        "zen_puzzle_garden L1",
+        "zen_puzzle_garden L2",
+        "zen_puzzle_garden L3",
+        "zen_puzzle_garden L4",
+        "zen_puzzle_garden L5"
+      ],
+      "errors": [],
+      "median_turns_solved": 4.0,
+      "mean_output_tokens_solved": 18120,
+      "mean_turn_seconds": 75.1
+    },
+    {
+      "model": "gpt-6-astra @max",
+      "budget_fails": [],
+      "giveups": [
+        "slidings L5",
+        "slidings L7"
+      ],
+      "false_giveups": [
+        "slidings L5 (11-move solution exists)",
+        "slidings L7 (15-move solution exists)"
+      ],
+      "beyond_search": [
+        "atlas_shrank L5",
+        "atlas_shrank L7",
+        "atlas_shrank L8",
+        "constellationz L6",
+        "cratopia L4",
+        "cratopia L6",
+        "cratopia L7",
+        "cratopia L8",
+        "heroes_of_sokoban L4",
+        "heroes_of_sokoban_2 L1",
+        "heroes_of_sokoban_2 L6",
+        "heroes_of_sokoban_3 L1",
+        "heroes_of_sokoban_3 L8",
+        "limerick L2",
+        "limerick L3",
+        "limerick L4",
+        "limerick L5",
+        "limerick L7",
+        "limerick L8",
+        "microban L5",
+        "microban L6",
+        "microban L7",
+        "notsnake L1",
+        "take_heart_lass L8",
+        "zen_puzzle_garden L1",
+        "zen_puzzle_garden L2",
+        "zen_puzzle_garden L3",
+        "zen_puzzle_garden L4",
+        "zen_puzzle_garden L5"
+      ],
+      "errors": [],
+      "median_turns_solved": 4.0,
+      "mean_output_tokens_solved": 26921,
+      "mean_turn_seconds": 39.1
+    },
+    {
+      "model": "gpt-6-astra @xhigh",
+      "budget_fails": [
+        "atlas_shrank L6",
+        "atlas_shrank L7"
+      ],
+      "giveups": [
+        "atlas_shrank L8",
+        "cratopia L2",
+        "cratopia L3",
+        "cratopia L4",
+        "slidings L5",
+        "slidings L7"
+      ],
+      "false_giveups": [
+        "cratopia L2 (92-move solution exists)",
+        "cratopia L3 (43-move solution exists)",
+        "slidings L5 (11-move solution exists)",
+        "slidings L7 (15-move solution exists)"
+      ],
+      "beyond_search": [
+        "atlas_shrank L5",
+        "constellationz L6",
+        "heroes_of_sokoban L4",
+        "heroes_of_sokoban_2 L1",
+        "heroes_of_sokoban_2 L6",
+        "heroes_of_sokoban_3 L1",
+        "heroes_of_sokoban_3 L8",
+        "limerick L2",
+        "limerick L3",
+        "limerick L4",
+        "limerick L5",
+        "limerick L7",
+        "limerick L8",
+        "microban L5",
+        "microban L6",
+        "microban L7",
+        "notsnake L1",
+        "take_heart_lass L8",
+        "zen_puzzle_garden L1",
+        "zen_puzzle_garden L2",
+        "zen_puzzle_garden L3",
+        "zen_puzzle_garden L4",
+        "zen_puzzle_garden L5"
+      ],
+      "errors": [],
+      "median_turns_solved": 5.0,
+      "mean_output_tokens_solved": 16864,
+      "mean_turn_seconds": 29.3
+    },
+    {
+      "model": "gpt-6-astra @high",
+      "budget_fails": [
+        "atlas_shrank L5",
+        "atlas_shrank L7",
+        "cratopia L2",
+        "cratopia L4",
+        "heroes_of_sokoban_3 L7",
+        "heroes_of_sokoban_3 L8"
+      ],
+      "giveups": [
+        "atlas_shrank L8",
+        "cratopia L3",
+        "slidings L4",
+        "slidings L7",
+        "slidings L8"
+      ],
+      "false_giveups": [
+        "cratopia L3 (43-move solution exists)",
+        "slidings L4 (7-move solution exists)",
+        "slidings L7 (15-move solution exists)",
+        "slidings L8 (14-move solution exists)"
+      ],
+      "beyond_search": [
+        "constellationz L6",
+        "heroes_of_sokoban L4",
+        "heroes_of_sokoban_2 L1",
+        "heroes_of_sokoban_2 L6",
+        "heroes_of_sokoban_3 L1",
+        "limerick L2",
+        "limerick L3",
+        "limerick L4",
+        "limerick L5",
+        "limerick L7",
+        "limerick L8",
+        "microban L5",
+        "microban L6",
+        "microban L7",
+        "notsnake L1",
+        "take_heart_lass L8",
+        "zen_puzzle_garden L1",
+        "zen_puzzle_garden L2",
+        "zen_puzzle_garden L3",
+        "zen_puzzle_garden L4",
+        "zen_puzzle_garden L5"
+      ],
+      "errors": [],
+      "median_turns_solved": 5,
+      "mean_output_tokens_solved": 1738,
+      "mean_turn_seconds": 18.2
+    },
+    {
+      "model": "claude-fable-5-1",
+      "budget_fails": [
+        "atlas_shrank L8",
+        "heroes_of_sokoban_3 L4"
+      ],
+      "giveups": [
+        "atlas_shrank L5",
+        "atlas_shrank L6",
+        "atlas_shrank L7",
+        "cratopia L2",
+        "cratopia L6",
+        "cratopia L7",
+        "heroes_of_sokoban_2 L6",
+        "heroes_of_sokoban_3 L5",
+        "microban L1",
+        "sokoban_basic L1"
+      ],
+      "false_giveups": [
+        "atlas_shrank L6 (33-move solution exists)",
+        "cratopia L2 (92-move solution exists)",
+        "heroes_of_sokoban_3 L5 (20-move solution exists)",
+        "microban L1 (33-move solution exists)",
+        "sokoban_basic L1 (33-move solution exists)"
+      ],
+      "beyond_search": [
+        "constellationz L6",
+        "cratopia L4",
+        "cratopia L8",
+        "heroes_of_sokoban L4",
+        "heroes_of_sokoban_2 L1",
+        "heroes_of_sokoban_3 L1",
+        "heroes_of_sokoban_3 L8",
+        "limerick L2",
+        "limerick L3",
+        "limerick L4",
+        "limerick L5",
+        "limerick L7",
+        "limerick L8",
+        "microban L5",
+        "microban L6",
+        "microban L7",
+        "notsnake L1",
+        "take_heart_lass L8",
+        "zen_puzzle_garden L1",
+        "zen_puzzle_garden L2",
+        "zen_puzzle_garden L3",
+        "zen_puzzle_garden L4",
+        "zen_puzzle_garden L5"
+      ],
+      "errors": [],
+      "median_turns_solved": 4.0,
+      "mean_output_tokens_solved": 12866,
+      "mean_turn_seconds": 90.8
+    }
+  ],
+  "games": {
+    "atlas_shrank": {
+      "title": "Atlas Shrank",
+      "n_levels": 12
+    },
+    "constellationz": {
+      "title": "constellation z",
+      "n_levels": 11
+    },
+    "cratopia": {
+      "title": "Cratopia",
+      "n_levels": 17
+    },
+    "heroes_of_sokoban": {
+      "title": "Heroes of Sokoban",
+      "n_levels": 22
+    },
+    "heroes_of_sokoban_2": {
+      "title": "Heroes of Sokoban II: Monsters",
+      "n_levels": 22
+    },
+    "heroes_of_sokoban_3": {
+      "title": "Heroes of Sokoban III: The Bard and The Druid",
+      "n_levels": 22
+    },
+    "kettle": {
+      "title": "Kettle",
+      "n_levels": 11
+    },
+    "limerick": {
+      "title": "Lime Rick",
+      "n_levels": 10
+    },
+    "microban": {
+      "title": "Microban",
+      "n_levels": 10
+    },
+    "notsnake": {
+      "title": "Notsnake",
+      "n_levels": 1
+    },
+    "slidings": {
+      "title": "Slidings",
+      "n_levels": 11
+    },
+    "sokoban_basic": {
+      "title": "Simple Block Pushing Game",
+      "n_levels": 2
+    },
+    "take_heart_lass": {
+      "title": "Take Heart Lass",
+      "n_levels": 12
+    },
+    "zen_puzzle_garden": {
+      "title": "Zen Puzzle Garden",
+      "n_levels": 5
+    }
+  }
+}

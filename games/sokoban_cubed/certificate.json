@@ -1,0 +1,41 @@
+{
+ "slug": "sokoban_cubed",
+ "title": "Sokoban[Sokoban[Sokoban]]]",
+ "generated_at": "2026-10-12T11:36:58+00:00",
+ "params": {
+  "max_expansions": 200000,
+  "max_seconds": 60.0,
+  "algorithm": "bfs"
+ },
+ "n_levels": 1,
+ "metadata": {
+  "title": "Sokoban[Sokoban[Sokoban]]]",
+  "author": "increpare",
+  "homepage": "www.increpare.com",
+  "noaction": false,
+  "noundo": false,
+  "norestart": false,
+  "realtime_interval": null,
+  "flickscreen": null,
+  "zoomscreen": null,
+  "run_rules_on_level_start": false,
+  "require_player_movement": true,
+  "throttle_movement": false
+ },
+ "levels": [
+  {
+   "level": 0,
+   "width": 10,
+   "height": 19,
+   "solved": false,
+   "solution": null,
+   "solution_length": null,
+   "expansions": 179000,
+   "unique_states": 52648,
+   "seconds": 60.249,
+   "exhausted": false,
+   "budget_hit": true
+  }
+ ],
+ "wall_seconds": 60.6
+}

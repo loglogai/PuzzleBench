@@ -1,0 +1,8 @@
+slug = "crate_assembler"
+title = "Crate Assembler"
+author = "MoonSoup"
+homepage = "www.puzzlescript.net"
+tier = "C"
+source = "gist bc8f853dae0cf7a2ad336a75ab24ba09"
+url = "https://www.puzzlescript.net/play.html?p=bc8f853dae0cf7a2ad336a75ab24ba09"
+flags = ""

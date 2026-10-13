@@ -1,0 +1,7 @@
+slug = "slidings"
+title = "Slidings"
+author = "Alain Brobecker"
+homepage = "abrobecker.free.fr"
+tier = "A"
+source = "increpare/PuzzleScript src/demo/slidings.txt (engine demo corpus, MIT repo)"
+url = "https://www.puzzlescript.net/play.html?p=8931824"

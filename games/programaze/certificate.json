@@ -1,0 +1,141 @@
+{
+ "slug": "programaze",
+ "title": "PrograMaze",
+ "generated_at": "2026-10-12T11:36:39+00:00",
+ "params": {
+  "max_expansions": 200000,
+  "max_seconds": 60.0,
+  "algorithm": "bfs"
+ },
+ "n_levels": 8,
+ "metadata": {
+  "title": "PrograMaze",
+  "author": "Adam Gashlin",
+  "homepage": "gashlin.net",
+  "noaction": false,
+  "noundo": false,
+  "norestart": false,
+  "realtime_interval": null,
+  "flickscreen": null,
+  "zoomscreen": null,
+  "run_rules_on_level_start": false,
+  "require_player_movement": false,
+  "throttle_movement": false
+ },
+ "levels": [
+  {
+   "level": 0,
+   "width": 13,
+   "height": 10,
+   "solved": true,
+   "solution": [
+    "right",
+    "right",
+    "action",
+    "action",
+    "action",
+    "action",
+    "action",
+    "action"
+   ],
+   "solution_length": 8,
+   "expansions": 3200,
+   "unique_states": 1511,
+   "seconds": 0.181,
+   "exhausted": false,
+   "budget_hit": false
+  },
+  {
+   "level": 1,
+   "width": 13,
+   "height": 10,
+   "solved": false,
+   "solution": null,
+   "solution_length": null,
+   "expansions": 200000,
+   "unique_states": 98120,
+   "seconds": 6.947,
+   "exhausted": false,
+   "budget_hit": true
+  },
+  {
+   "level": 2,
+   "width": 13,
+   "height": 10,
+   "solved": false,
+   "solution": null,
+   "solution_length": null,
+   "expansions": 200000,
+   "unique_states": 98185,
+   "seconds": 13.866,
+   "exhausted": false,
+   "budget_hit": true
+  },
+  {
+   "level": 3,
+   "width": 13,
+   "height": 10,
+   "solved": false,
+   "solution": null,
+   "solution_length": null,
+   "expansions": 200000,
+   "unique_states": 98185,
+   "seconds": 19.644,
+   "exhausted": false,
+   "budget_hit": true
+  },
+  {
+   "level": 4,
+   "width": 13,
+   "height": 10,
+   "solved": false,
+   "solution": null,
+   "solution_length": null,
+   "expansions": 200000,
+   "unique_states": 98185,
+   "seconds": 11.032,
+   "exhausted": false,
+   "budget_hit": true
+  },
+  {
+   "level": 5,
+   "width": 13,
+   "height": 10,
+   "solved": false,
+   "solution": null,
+   "solution_length": null,
+   "expansions": 200000,
+   "unique_states": 98185,
+   "seconds": 18.96,
+   "exhausted": false,
+   "budget_hit": true
+  },
+  {
+   "level": 6,
+   "width": 13,
+   "height": 10,
+   "solved": false,
+   "solution": null,
+   "solution_length": null,
+   "expansions": 200000,
+   "unique_states": 98185,
+   "seconds": 13.562,
+   "exhausted": false,
+   "budget_hit": true
+  },
+  {
+   "level": 7,
+   "width": 13,
+   "height": 10,
+   "solved": false,
+   "solution": null,
+   "solution_length": null,
+   "expansions": 200000,
+   "unique_states": 98185,
+   "seconds": 11.583,
+   "exhausted": false,
+   "budget_hit": true
+  }
+ ],
+ "wall_seconds": 96.2
+}

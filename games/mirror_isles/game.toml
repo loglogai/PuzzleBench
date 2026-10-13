@@ -1,0 +1,8 @@
+slug = "mirror_isles"
+title = "Mirror Isles"
+author = "Alan Hazelden"
+homepage = "www.draknek.org"
+tier = "C"
+source = "gist 219a7db6511dad557b84"
+url = "https://www.puzzlescript.net/play.html?p=219a7db6511dad557b84"
+flags = "random"

@@ -1,0 +1,7 @@
+slug = "microban"
+title = "Microban"
+author = "David Skinner"
+homepage = "www.sneezingtiger.com/sokoban/levels/microbanText.html"
+tier = "A"
+source = "increpare/PuzzleScript src/demo/microban.txt (engine demo corpus, MIT repo)"
+url = "https://www.puzzlescript.net/play.html?p=6841219"

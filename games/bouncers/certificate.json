@@ -1,0 +1,93 @@
+{
+ "slug": "bouncers",
+ "title": "Bouncers",
+ "generated_at": "2026-10-12T11:35:57+00:00",
+ "params": {
+  "max_expansions": 200000,
+  "max_seconds": 60.0,
+  "algorithm": "bfs"
+ },
+ "n_levels": 5,
+ "metadata": {
+  "title": "Bouncers",
+  "author": "Tyler Glaiel",
+  "homepage": "twitter.com/tylerglaiel",
+  "noaction": false,
+  "noundo": false,
+  "norestart": false,
+  "realtime_interval": null,
+  "flickscreen": null,
+  "zoomscreen": null,
+  "run_rules_on_level_start": false,
+  "require_player_movement": false,
+  "throttle_movement": false
+ },
+ "levels": [
+  {
+   "level": 0,
+   "width": 12,
+   "height": 9,
+   "solved": false,
+   "solution": null,
+   "solution_length": null,
+   "expansions": 200000,
+   "unique_states": 87864,
+   "seconds": 4.603,
+   "exhausted": false,
+   "budget_hit": true
+  },
+  {
+   "level": 1,
+   "width": 12,
+   "height": 9,
+   "solved": false,
+   "solution": null,
+   "solution_length": null,
+   "expansions": 200000,
+   "unique_states": 85547,
+   "seconds": 4.859,
+   "exhausted": false,
+   "budget_hit": true
+  },
+  {
+   "level": 2,
+   "width": 12,
+   "height": 9,
+   "solved": false,
+   "solution": null,
+   "solution_length": null,
+   "expansions": 200000,
+   "unique_states": 97672,
+   "seconds": 4.896,
+   "exhausted": false,
+   "budget_hit": true
+  },
+  {
+   "level": 3,
+   "width": 12,
+   "height": 12,
+   "solved": false,
+   "solution": null,
+   "solution_length": null,
+   "expansions": 200000,
+   "unique_states": 106412,
+   "seconds": 6.04,
+   "exhausted": false,
+   "budget_hit": true
+  },
+  {
+   "level": 4,
+   "width": 16,
+   "height": 13,
+   "solved": false,
+   "solution": null,
+   "solution_length": null,
+   "expansions": 200000,
+   "unique_states": 93363,
+   "seconds": 8.315,
+   "exhausted": false,
+   "budget_hit": true
+  }
+ ],
+ "wall_seconds": 29.0
+}

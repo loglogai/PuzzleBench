@@ -1,0 +1,7 @@
+slug = "atlas_shrank"
+title = "Atlas Shrank"
+author = "James Noeckel"
+homepage = ""
+tier = "C"
+source = "increpare/PuzzleScript src/demo/atlas shrank.txt (engine demo corpus, MIT repo)"
+url = "https://www.puzzlescript.net/play.html?p=6994394"

@@ -1,0 +1,7 @@
+slug = "sokoban_basic"
+title = "Simple Block Pushing Game"
+author = "David Skinner"
+homepage = "www.puzzlescript.net"
+tier = "A"
+source = "increpare/PuzzleScript src/demo/sokoban_basic.txt (engine demo corpus, MIT repo)"
+url = "https://www.puzzlescript.net/play.html?p=6841219"

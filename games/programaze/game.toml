@@ -1,0 +1,8 @@
+slug = "programaze"
+title = "PrograMaze"
+author = "Adam Gashlin"
+homepage = "gashlin.net"
+tier = "C"
+source = "gist 983d3fe448e281182289826597fe5a4b"
+url = "https://www.puzzlescript.net/play.html?p=983d3fe448e281182289826597fe5a4b"
+flags = ""

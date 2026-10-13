@@ -1,0 +1,28 @@
+[project]
+name = "puzzlebench"
+version = "0.1.0"
+description = "Benchmark frontier models on the hardest PuzzleScript games"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "anthropic>=0.60",
+    "certifi>=2026.7.22",
+    "loguru>=0.7",
+    "polars>=1.0",
+]
+
+[project.scripts]
+pb = "puzzlebench.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["puzzlebench"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
