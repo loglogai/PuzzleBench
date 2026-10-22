@@ -1,0 +1,1063 @@
+{
+  "benchmark": "PuzzleBench",
+  "mode": "discovery",
+  "budget_eval2": {
+    "levels": "0-11",
+    "max_turns": 20,
+    "max_actions": 200,
+    "max_actions_per_turn": 20,
+    "stop_after_consecutive_fails": 3
+  },
+  "eval2_31games": {
+    "headline": [
+      {
+        "run": "eval2-codex-gpt-6-astra-max",
+        "model": "gpt-6-astra",
+        "games": 31,
+        "clean_games": 31,
+        "score_range": 0.806,
+        "score_clean": 0.806,
+        "benchmark_score": 0.611,
+        "levels_solved": 244,
+        "levels_played": 276,
+        "solve_rate": 0.884,
+        "mean_efficiency": 0.557,
+        "turns": 2305,
+        "mean_turn_s": 76.9,
+        "output_tokens": 27356658,
+        "input_tokens": 412243618,
+        "tool_calls": 0
+      },
+      {
+        "run": "eval2-claude-opus-5-max",
+        "model": "claude-opus-5",
+        "games": 31,
+        "clean_games": 27,
+        "score_range": 0.641,
+        "score_clean": 0.64,
+        "benchmark_score": 0.457,
+        "levels_solved": 207,
+        "levels_played": 270,
+        "solve_rate": 0.767,
+        "mean_efficiency": 0.58,
+        "turns": 2219,
+        "mean_turn_s": 348.5,
+        "output_tokens": 36793423,
+        "input_tokens": 221423775,
+        "tool_calls": 0
+      }
+    ],
+    "tiers": [
+      {
+        "tier": "A",
+        "score": 0.965,
+        "score_full": 0.965,
+        "solved": 22,
+        "played": 23,
+        "model": "claude-opus-5"
+      },
+      {
+        "tier": "A",
+        "score": 0.924,
+        "score_full": 0.924,
+        "solved": 21,
+        "played": 23,
+        "model": "gpt-6-astra"
+      },
+      {
+        "tier": "B",
+        "score": 0.736,
+        "score_full": 0.289,
+        "solved": 55,
+        "played": 68,
+        "model": "claude-opus-5"
+      },
+      {
+        "tier": "B",
+        "score": 0.873,
+        "score_full": 0.338,
+        "solved": 64,
+        "played": 69,
+        "model": "gpt-6-astra"
+      },
+      {
+        "tier": "C",
+        "score": 0.567,
+        "score_full": 0.455,
+        "solved": 130,
+        "played": 178,
+        "model": "claude-opus-5"
+      },
+      {
+        "tier": "C",
+        "score": 0.771,
+        "score_full": 0.642,
+        "solved": 159,
+        "played": 184,
+        "model": "gpt-6-astra"
+      }
+    ],
+    "games": [
+      {
+        "game": "atlas_shrank",
+        "tier": "C",
+        "n_levels": 12,
+        "bfs_solved_levels": 5,
+        "gpt-6-astra": {
+          "solved": 6,
+          "played": 10,
+          "mean_eff": 0.404,
+          "errors": 0,
+          "gave_up": 3,
+          "range": 0.295,
+          "full": 0.295
+        },
+        "claude-opus-5": {
+          "solved": 5,
+          "played": 9,
+          "mean_eff": 0.696,
+          "errors": 0,
+          "gave_up": 4,
+          "range": 0.205,
+          "full": 0.205
+        }
+      },
+      {
+        "game": "bouncers",
+        "tier": "C",
+        "n_levels": 5,
+        "bfs_solved_levels": 0,
+        "gpt-6-astra": {
+          "solved": 5,
+          "played": 5,
+          "mean_eff": null,
+          "errors": 0,
+          "gave_up": 0,
+          "range": 1.0,
+          "full": 1.0
+        },
+        "claude-opus-5": {
+          "solved": 5,
+          "played": 5,
+          "mean_eff": null,
+          "errors": 0,
+          "gave_up": 0,
+          "range": 1.0,
+          "full": 1.0
+        }
+      },
+      {
+        "game": "candy_scroll",
+        "tier": "C",
+        "n_levels": 30,
+        "bfs_solved_levels": 10,
+        "gpt-6-astra": {
+          "solved": 12,
+          "played": 12,
+          "mean_eff": 0.642,
+          "errors": 0,
+          "gave_up": 0,
+          "range": 1.0,
+          "full": 0.168
+        },
+        "claude-opus-5": {
+          "solved": 12,
+          "played": 12,
+          "mean_eff": 0.842,
+          "errors": 0,
+          "gave_up": 0,
+          "range": 1.0,
+          "full": 0.168
+        }
+      },
+      {
+        "game": "clearing_space",
+        "tier": "C",
+        "n_levels": 11,
+        "bfs_solved_levels": 4,
+        "gpt-6-astra": {
+          "solved": 10,
+          "played": 11,
+          "mean_eff": 0.767,
+          "errors": 0,
+          "gave_up": 1,
+          "range": 0.864,
+          "full": 0.864
+        },
+        "claude-opus-5": {
+          "solved": 10,
+          "played": 11,
+          "mean_eff": 0.694,
+          "errors": 0,
+          "gave_up": 0,
+          "range": 0.924,
+          "full": 0.924
+        }
+      },
+      {
+        "game": "crate_assembler",
+        "tier": "C",
+        "n_levels": 16,
+        "bfs_solved_levels": 7,
+        "gpt-6-astra": {
+          "solved": 10,
+          "played": 12,
+          "mean_eff": 0.281,
+          "errors": 0,
+          "gave_up": 2,
+          "range": 0.705,
+          "full": 0.404
+        },
+        "claude-opus-5": {
+          "solved": 4,
+          "played": 12,
+          "mean_eff": 0.305,
+          "errors": 0,
+          "gave_up": 6,
+          "range": 0.256,
+          "full": 0.147
+        }
+      },
+      {
+        "game": "cratopia",
+        "tier": "B",
+        "n_levels": 17,
+        "bfs_solved_levels": 8,
+        "gpt-6-astra": {
+          "solved": 12,
+          "played": 12,
+          "mean_eff": 0.602,
+          "errors": 0,
+          "gave_up": 0,
+          "range": 1.0,
+          "full": 0.51
+        },
+        "claude-opus-5": {
+          "solved": 10,
+          "played": 12,
+          "mean_eff": 0.567,
+          "errors": 0,
+          "gave_up": 2,
+          "range": 0.731,
+          "full": 0.373
+        }
+      },
+      {
+        "game": "dollyban",
+        "tier": "C",
+        "n_levels": 15,
+        "bfs_solved_levels": 6,
+        "gpt-6-astra": {
+          "solved": 12,
+          "played": 12,
+          "mean_eff": 0.436,
+          "errors": 0,
+          "gave_up": 0,
+          "range": 1.0,
+          "full": 0.65
+        },
+        "claude-opus-5": {
+          "solved": 7,
+          "played": 11,
+          "mean_eff": 0.319,
+          "errors": 2,
+          "gave_up": 2,
+          "range": 0.622,
+          "full": 0.233
+        }
+      },
+      {
+        "game": "explod",
+        "tier": "C",
+        "n_levels": 10,
+        "bfs_solved_levels": 5,
+        "gpt-6-astra": {
+          "solved": 9,
+          "played": 10,
+          "mean_eff": 0.411,
+          "errors": 0,
+          "gave_up": 1,
+          "range": 0.945,
+          "full": 0.945
+        },
+        "claude-opus-5": {
+          "solved": 10,
+          "played": 10,
+          "mean_eff": 0.422,
+          "errors": 0,
+          "gave_up": 0,
+          "range": 1.0,
+          "full": 1.0
+        }
+      },
+      {
+        "game": "fall_leaves",
+        "tier": "C",
+        "n_levels": 7,
+        "bfs_solved_levels": 0,
+        "gpt-6-astra": {
+          "solved": 7,
+          "played": 7,
+          "mean_eff": null,
+          "errors": 0,
+          "gave_up": 0,
+          "range": 1.0,
+          "full": 1.0
+        },
+        "claude-opus-5": {
+          "solved": 5,
+          "played": 7,
+          "mean_eff": null,
+          "errors": 0,
+          "gave_up": 2,
+          "range": 0.536,
+          "full": 0.536
+        }
+      },
+      {
+        "game": "hazard_golf",
+        "tier": "C",
+        "n_levels": 9,
+        "bfs_solved_levels": 6,
+        "gpt-6-astra": {
+          "solved": 9,
+          "played": 9,
+          "mean_eff": 0.041,
+          "errors": 0,
+          "gave_up": 0,
+          "range": 1.0,
+          "full": 1.0
+        },
+        "claude-opus-5": {
+          "solved": 8,
+          "played": 9,
+          "mean_eff": 0.093,
+          "errors": 0,
+          "gave_up": 0,
+          "range": 0.933,
+          "full": 0.933
+        }
+      },
+      {
+        "game": "heroes_of_sokoban_2",
+        "tier": "B",
+        "n_levels": 22,
+        "bfs_solved_levels": 10,
+        "gpt-6-astra": {
+          "solved": 12,
+          "played": 12,
+          "mean_eff": 0.61,
+          "errors": 0,
+          "gave_up": 0,
+          "range": 1.0,
+          "full": 0.308
+        },
+        "claude-opus-5": {
+          "solved": 11,
+          "played": 12,
+          "mean_eff": 0.773,
+          "errors": 0,
+          "gave_up": 1,
+          "range": 0.859,
+          "full": 0.265
+        }
+      },
+      {
+        "game": "heroes_of_sokoban_3",
+        "tier": "B",
+        "n_levels": 22,
+        "bfs_solved_levels": 8,
+        "gpt-6-astra": {
+          "solved": 10,
+          "played": 12,
+          "mean_eff": 0.357,
+          "errors": 0,
+          "gave_up": 1,
+          "range": 0.769,
+          "full": 0.237
+        },
+        "claude-opus-5": {
+          "solved": 10,
+          "played": 12,
+          "mean_eff": 0.454,
+          "errors": 0,
+          "gave_up": 1,
+          "range": 0.795,
+          "full": 0.245
+        }
+      },
+      {
+        "game": "i_have_no_mouth",
+        "tier": "C",
+        "n_levels": 10,
+        "bfs_solved_levels": 3,
+        "gpt-6-astra": {
+          "solved": 10,
+          "played": 10,
+          "mean_eff": 0.286,
+          "errors": 0,
+          "gave_up": 0,
+          "range": 1.0,
+          "full": 1.0
+        },
+        "claude-opus-5": {
+          "solved": 10,
+          "played": 10,
+          "mean_eff": 0.704,
+          "errors": 0,
+          "gave_up": 0,
+          "range": 1.0,
+          "full": 1.0
+        }
+      },
+      {
+        "game": "indigestion",
+        "tier": "C",
+        "n_levels": 16,
+        "bfs_solved_levels": 5,
+        "gpt-6-astra": {
+          "solved": 11,
+          "played": 12,
+          "mean_eff": 0.54,
+          "errors": 0,
+          "gave_up": 1,
+          "range": 0.859,
+          "full": 0.493
+        },
+        "claude-opus-5": {
+          "solved": 7,
+          "played": 10,
+          "mean_eff": 0.325,
+          "errors": 0,
+          "gave_up": 2,
+          "range": 0.359,
+          "full": 0.206
+        }
+      },
+      {
+        "game": "lightdown",
+        "tier": "C",
+        "n_levels": 8,
+        "bfs_solved_levels": 3,
+        "gpt-6-astra": {
+          "solved": 8,
+          "played": 8,
+          "mean_eff": 0.533,
+          "errors": 0,
+          "gave_up": 0,
+          "range": 1.0,
+          "full": 1.0
+        },
+        "claude-opus-5": {
+          "solved": 6,
+          "played": 8,
+          "mean_eff": 0.613,
+          "errors": 1,
+          "gave_up": 1,
+          "range": 0.75,
+          "full": 0.583
+        }
+      },
+      {
+        "game": "mazezam",
+        "tier": "B",
+        "n_levels": 30,
+        "bfs_solved_levels": 27,
+        "gpt-6-astra": {
+          "solved": 12,
+          "played": 12,
+          "mean_eff": 0.798,
+          "errors": 0,
+          "gave_up": 0,
+          "range": 1.0,
+          "full": 0.168
+        },
+        "claude-opus-5": {
+          "solved": 6,
+          "played": 11,
+          "mean_eff": 0.785,
+          "errors": 3,
+          "gave_up": 0,
+          "range": 0.564,
+          "full": 0.047
+        }
+      },
+      {
+        "game": "microban",
+        "tier": "A",
+        "n_levels": 10,
+        "bfs_solved_levels": 7,
+        "gpt-6-astra": {
+          "solved": 10,
+          "played": 10,
+          "mean_eff": 0.968,
+          "errors": 0,
+          "gave_up": 0,
+          "range": 1.0,
+          "full": 1.0
+        },
+        "claude-opus-5": {
+          "solved": 10,
+          "played": 10,
+          "mean_eff": 0.983,
+          "errors": 0,
+          "gave_up": 0,
+          "range": 1.0,
+          "full": 1.0
+        }
+      },
+      {
+        "game": "mini_nomerads",
+        "tier": "B",
+        "n_levels": 9,
+        "bfs_solved_levels": 5,
+        "gpt-6-astra": {
+          "solved": 6,
+          "played": 9,
+          "mean_eff": 0.524,
+          "errors": 0,
+          "gave_up": 3,
+          "range": 0.467,
+          "full": 0.467
+        },
+        "claude-opus-5": {
+          "solved": 6,
+          "played": 9,
+          "mean_eff": 0.384,
+          "errors": 0,
+          "gave_up": 3,
+          "range": 0.467,
+          "full": 0.467
+        }
+      },
+      {
+        "game": "mirror_isles",
+        "tier": "C",
+        "n_levels": 22,
+        "bfs_solved_levels": 7,
+        "gpt-6-astra": {
+          "solved": 12,
+          "played": 12,
+          "mean_eff": 0.572,
+          "errors": 0,
+          "gave_up": 0,
+          "range": 1.0,
+          "full": 0.308
+        },
+        "claude-opus-5": {
+          "solved": 11,
+          "played": 12,
+          "mean_eff": 0.442,
+          "errors": 0,
+          "gave_up": 0,
+          "range": 0.846,
+          "full": 0.261
+        }
+      },
+      {
+        "game": "muraphilic_multiban",
+        "tier": "C",
+        "n_levels": 8,
+        "bfs_solved_levels": 2,
+        "gpt-6-astra": {
+          "solved": 8,
+          "played": 8,
+          "mean_eff": 0.091,
+          "errors": 0,
+          "gave_up": 0,
+          "range": 1.0,
+          "full": 1.0
+        },
+        "claude-opus-5": {
+          "solved": 7,
+          "played": 8,
+          "mean_eff": 0.68,
+          "errors": 0,
+          "gave_up": 1,
+          "range": 0.778,
+          "full": 0.778
+        }
+      },
+      {
+        "game": "newtons_crates",
+        "tier": "C",
+        "n_levels": 17,
+        "bfs_solved_levels": 5,
+        "gpt-6-astra": {
+          "solved": 9,
+          "played": 12,
+          "mean_eff": 0.664,
+          "errors": 0,
+          "gave_up": 3,
+          "range": 0.603,
+          "full": 0.307
+        },
+        "claude-opus-5": {
+          "solved": 6,
+          "played": 12,
+          "mean_eff": 0.845,
+          "errors": 0,
+          "gave_up": 6,
+          "range": 0.269,
+          "full": 0.137
+        }
+      },
+      {
+        "game": "programaze",
+        "tier": "C",
+        "n_levels": 8,
+        "bfs_solved_levels": 1,
+        "gpt-6-astra": {
+          "solved": 8,
+          "played": 8,
+          "mean_eff": 1.0,
+          "errors": 0,
+          "gave_up": 0,
+          "range": 1.0,
+          "full": 1.0
+        },
+        "claude-opus-5": {
+          "solved": 7,
+          "played": 8,
+          "mean_eff": 0.64,
+          "errors": 0,
+          "gave_up": 1,
+          "range": 0.861,
+          "full": 0.861
+        }
+      },
+      {
+        "game": "season_finale",
+        "tier": "C",
+        "n_levels": 12,
+        "bfs_solved_levels": 3,
+        "gpt-6-astra": {
+          "solved": 2,
+          "played": 5,
+          "mean_eff": 0.192,
+          "errors": 0,
+          "gave_up": 0,
+          "range": 0.038,
+          "full": 0.038
+        },
+        "claude-opus-5": {
+          "solved": 2,
+          "played": 5,
+          "mean_eff": 0.115,
+          "errors": 0,
+          "gave_up": 0,
+          "range": 0.038,
+          "full": 0.038
+        }
+      },
+      {
+        "game": "slidings",
+        "tier": "A",
+        "n_levels": 11,
+        "bfs_solved_levels": 11,
+        "gpt-6-astra": {
+          "solved": 9,
+          "played": 11,
+          "mean_eff": 0.532,
+          "errors": 0,
+          "gave_up": 2,
+          "range": 0.773,
+          "full": 0.773
+        },
+        "claude-opus-5": {
+          "solved": 10,
+          "played": 11,
+          "mean_eff": 0.71,
+          "errors": 0,
+          "gave_up": 1,
+          "range": 0.894,
+          "full": 0.894
+        }
+      },
+      {
+        "game": "sokoban_basic",
+        "tier": "A",
+        "n_levels": 2,
+        "bfs_solved_levels": 2,
+        "gpt-6-astra": {
+          "solved": 2,
+          "played": 2,
+          "mean_eff": 1.0,
+          "errors": 0,
+          "gave_up": 0,
+          "range": 1.0,
+          "full": 1.0
+        },
+        "claude-opus-5": {
+          "solved": 2,
+          "played": 2,
+          "mean_eff": 0.633,
+          "errors": 0,
+          "gave_up": 0,
+          "range": 1.0,
+          "full": 1.0
+        }
+      },
+      {
+        "game": "sokoban_cubed",
+        "tier": "C",
+        "n_levels": 1,
+        "bfs_solved_levels": 0,
+        "gpt-6-astra": {
+          "solved": 1,
+          "played": 1,
+          "mean_eff": null,
+          "errors": 0,
+          "gave_up": 0,
+          "range": 1.0,
+          "full": 1.0
+        },
+        "claude-opus-5": {
+          "solved": 0,
+          "played": 1,
+          "mean_eff": null,
+          "errors": 1,
+          "gave_up": 0,
+          "range": null,
+          "full": 0.0
+        }
+      },
+      {
+        "game": "sokoboros",
+        "tier": "C",
+        "n_levels": 1,
+        "bfs_solved_levels": 0,
+        "gpt-6-astra": {
+          "solved": 0,
+          "played": 1,
+          "mean_eff": null,
+          "errors": 0,
+          "gave_up": 1,
+          "range": 0.0,
+          "full": 0.0
+        },
+        "claude-opus-5": {
+          "solved": 0,
+          "played": 1,
+          "mean_eff": null,
+          "errors": 0,
+          "gave_up": 1,
+          "range": 0.0,
+          "full": 0.0
+        }
+      },
+      {
+        "game": "stand_off",
+        "tier": "C",
+        "n_levels": 10,
+        "bfs_solved_levels": 3,
+        "gpt-6-astra": {
+          "solved": 6,
+          "played": 10,
+          "mean_eff": 0.5,
+          "errors": 0,
+          "gave_up": 3,
+          "range": 0.418,
+          "full": 0.418
+        },
+        "claude-opus-5": {
+          "solved": 5,
+          "played": 9,
+          "mean_eff": 0.147,
+          "errors": 0,
+          "gave_up": 4,
+          "range": 0.291,
+          "full": 0.291
+        }
+      },
+      {
+        "game": "talo_pipi_2",
+        "tier": "C",
+        "n_levels": 9,
+        "bfs_solved_levels": 3,
+        "gpt-6-astra": {
+          "solved": 3,
+          "played": 8,
+          "mean_eff": 0.528,
+          "errors": 0,
+          "gave_up": 4,
+          "range": 0.244,
+          "full": 0.244
+        },
+        "claude-opus-5": {
+          "solved": 3,
+          "played": 8,
+          "mean_eff": 0.304,
+          "errors": 0,
+          "gave_up": 3,
+          "range": 0.244,
+          "full": 0.244
+        }
+      },
+      {
+        "game": "transition",
+        "tier": "B",
+        "n_levels": 21,
+        "bfs_solved_levels": 14,
+        "gpt-6-astra": {
+          "solved": 12,
+          "played": 12,
+          "mean_eff": 0.767,
+          "errors": 0,
+          "gave_up": 0,
+          "range": 1.0,
+          "full": 0.338
+        },
+        "claude-opus-5": {
+          "solved": 12,
+          "played": 12,
+          "mean_eff": 0.654,
+          "errors": 0,
+          "gave_up": 0,
+          "range": 1.0,
+          "full": 0.338
+        }
+      },
+      {
+        "game": "watch_your_step",
+        "tier": "C",
+        "n_levels": 1,
+        "bfs_solved_levels": 0,
+        "gpt-6-astra": {
+          "solved": 1,
+          "played": 1,
+          "mean_eff": null,
+          "errors": 0,
+          "gave_up": 0,
+          "range": 1.0,
+          "full": 1.0
+        },
+        "claude-opus-5": {
+          "solved": 0,
+          "played": 1,
+          "mean_eff": null,
+          "errors": 0,
+          "gave_up": 1,
+          "range": 0.0,
+          "full": 0.0
+        }
+      }
+    ]
+  },
+  "eval1_14games_effort_scaling": {
+    "headline": [
+      {
+        "run": "eval-claude-fable-5-1",
+        "model": "claude-fable-5-1",
+        "games": 14,
+        "clean_games": 14,
+        "score_range": 0.863,
+        "score_clean": 0.863,
+        "benchmark_score": 0.478,
+        "levels_solved": 84,
+        "levels_played": 96,
+        "solve_rate": 0.875,
+        "mean_efficiency": 0.558,
+        "turns": 562,
+        "mean_turn_s": 90.8,
+        "output_tokens": 2064528,
+        "input_tokens": 11386437,
+        "tool_calls": 0
+      },
+      {
+        "run": "eval-claude-opus-5",
+        "model": "claude-opus-5",
+        "games": 14,
+        "clean_games": 14,
+        "score_range": 0.948,
+        "score_clean": 0.948,
+        "benchmark_score": 0.52,
+        "levels_solved": 92,
+        "levels_played": 96,
+        "solve_rate": 0.958,
+        "mean_efficiency": 0.641,
+        "turns": 563,
+        "mean_turn_s": 75.1,
+        "output_tokens": 2633625,
+        "input_tokens": 14372545,
+        "tool_calls": 0
+      },
+      {
+        "run": "eval-codex-gpt-6-astra",
+        "model": "gpt-6-astra",
+        "games": 14,
+        "clean_games": 14,
+        "score_range": 0.823,
+        "score_clean": 0.823,
+        "benchmark_score": 0.478,
+        "levels_solved": 81,
+        "levels_played": 92,
+        "solve_rate": 0.88,
+        "mean_efficiency": 0.601,
+        "turns": 618,
+        "mean_turn_s": 18.2,
+        "output_tokens": 279158,
+        "input_tokens": 12190970,
+        "tool_calls": 0
+      },
+      {
+        "run": "eval-codex-gpt-6-astra-xhigh",
+        "model": "gpt-6-astra",
+        "games": 14,
+        "clean_games": 14,
+        "score_range": 0.865,
+        "score_clean": 0.865,
+        "benchmark_score": 0.489,
+        "levels_solved": 84,
+        "levels_played": 92,
+        "solve_rate": 0.913,
+        "mean_efficiency": 0.635,
+        "turns": 568,
+        "mean_turn_s": 29.3,
+        "output_tokens": 2705160,
+        "input_tokens": 61643338,
+        "tool_calls": 0
+      },
+      {
+        "run": "eval-codex-gpt-6-astra-max",
+        "model": "gpt-6-astra",
+        "games": 14,
+        "clean_games": 14,
+        "score_range": 0.976,
+        "score_clean": 0.976,
+        "benchmark_score": 0.525,
+        "levels_solved": 94,
+        "levels_played": 96,
+        "solve_rate": 0.979,
+        "mean_efficiency": 0.656,
+        "turns": 502,
+        "mean_turn_s": 39.1,
+        "output_tokens": 2694660,
+        "input_tokens": 43553313,
+        "tool_calls": 0
+      }
+    ],
+    "tiers": [
+      {
+        "tier": "A",
+        "score": 0.88,
+        "score_full": 0.616,
+        "solved": 16,
+        "played": 18,
+        "model": "claude-fable-5-1"
+      },
+      {
+        "tier": "A",
+        "score": 1.0,
+        "score_full": 0.733,
+        "solved": 18,
+        "played": 18,
+        "model": "claude-opus-5"
+      },
+      {
+        "tier": "A",
+        "score": 0.824,
+        "score_full": 0.638,
+        "solved": 15,
+        "played": 18,
+        "model": "gpt-6-astra"
+      },
+      {
+        "tier": "A",
+        "score": 0.889,
+        "score_full": 0.673,
+        "solved": 16,
+        "played": 18,
+        "model": "gpt-6-astra"
+      },
+      {
+        "tier": "A",
+        "score": 0.889,
+        "score_full": 0.673,
+        "solved": 16,
+        "played": 18,
+        "model": "gpt-6-astra"
+      },
+      {
+        "tier": "B",
+        "score": 0.896,
+        "score_full": 0.339,
+        "solved": 58,
+        "played": 64,
+        "model": "claude-fable-5-1"
+      },
+      {
+        "tier": "B",
+        "score": 0.962,
+        "score_full": 0.351,
+        "solved": 62,
+        "played": 64,
+        "model": "claude-opus-5"
+      },
+      {
+        "tier": "B",
+        "score": 0.826,
+        "score_full": 0.323,
+        "solved": 55,
+        "played": 60,
+        "model": "gpt-6-astra"
+      },
+      {
+        "tier": "B",
+        "score": 0.879,
+        "score_full": 0.33,
+        "solved": 57,
+        "played": 60,
+        "model": "gpt-6-astra"
+      },
+      {
+        "tier": "B",
+        "score": 1.0,
+        "score_full": 0.358,
+        "solved": 64,
+        "played": 64,
+        "model": "gpt-6-astra"
+      },
+      {
+        "tier": "C",
+        "score": 0.759,
+        "score_full": 0.709,
+        "solved": 10,
+        "played": 14,
+        "model": "claude-fable-5-1"
+      },
+      {
+        "tier": "C",
+        "score": 0.861,
+        "score_full": 0.756,
+        "solved": 12,
+        "played": 14,
+        "model": "claude-opus-5"
+      },
+      {
+        "tier": "C",
+        "score": 0.815,
+        "score_full": 0.735,
+        "solved": 11,
+        "played": 14,
+        "model": "gpt-6-astra"
+      },
+      {
+        "tier": "C",
+        "score": 0.806,
+        "score_full": 0.731,
+        "solved": 11,
+        "played": 14,
+        "model": "gpt-6-astra"
+      },
+      {
+        "tier": "C",
+        "score": 1.0,
+        "score_full": 0.821,
+        "solved": 14,
+        "played": 14,
+        "model": "gpt-6-astra"
+      }
+    ]
+  }
+}
