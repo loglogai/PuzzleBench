@@ -30,16 +30,17 @@ dataset.
 Compared against a brute-force breadth-first search solver running directly on the engine (capped at 200,000 state
 expansions or 60 seconds per level).
 
-| Agent | Solved / 286 | Attempted | Weighted | Tier A | Tier B | Tier C | L10–12 | Eff. | Mean turn |
+| Agent | Solved / 286 (Wilson 95% CI) | Attempted | Weighted | Tier A | Tier B | Tier C | L10–12 (95% CI) | Eff. | Mean turn |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| GPT-6 Astra (`max`) | 244 (85.3%) | 244/276 (88.4%) | 0.806 | 0.924 | 0.873 | 0.771 | 72% (34/47) | 0.557 | 76.9 s |
-| Claude Opus 5 (`max`) | 207 (72.4%) | 207/270 (76.7%) | 0.641 | 0.965 | 0.736 | 0.567 | 43% (20/47) | 0.580 | 348.5 s |
-| Brute-force BFS (with engine) | 134 (46.9%) | 134/286 (46.9%) | — | — | — | — | 21% (10/47) | 1.000 | — |
+| GPT-6 Astra (`max`) | 244 (85.3%; 80.7–88.9%) | 244/276 (88.4%) | 0.806 | 0.924 | 0.873 | 0.771 | 72.3% (34/47; 58.2–83.1%) | 0.557 | 76.9 s |
+| Claude Opus 5 (`max`) | 207 (72.4%; 66.9–77.2%) | 207/270 (76.7%) | 0.641 | 0.965 | 0.736 | 0.567 | 42.6% (20/47; 29.5–56.7%) | 0.580 | 348.5 s |
+| Brute-force BFS (with engine) | 134 (46.9%; 41.1–52.6%) | 134/286 (46.9%) | — | — | — | — | 21.3% (10/47; 12.0–34.9%) | 1.000 | — |
 
 On the 152 levels where 200k-node BFS timed out or hit its expansion limit, GPT-6 Astra solved 76% (116/152) and Claude
 Opus 5 solved 58% (88/152), including games where BFS solved zero levels (`bouncers`, `fall_leaves`, `watch_your_step`,
-`sokoban_cubed`). Early levels barely separated the models (`L1–3`: 94% vs. 90%), while deeper levels opened a wide
-margin (`L4–6`: 93% vs. 84%; `L7–9`: 75% vs. 59%; `L10–12`: 72% vs. 43%). Seven Opus 5 levels across four games
+`sokoban_cubed`). Early levels barely separated the models (`L1–3`, `n = 86`: 94.2% [87.1–97.5%] vs. 89.5% [81.3–94.4%]),
+while deeper levels opened a wide margin (`L4–6`, `n = 80`: 92.5% vs. 83.8%; `L7–9`, `n = 73`: 75.3% vs. 58.9%; `L10–12`,
+`n = 47`: non-overlapping CIs 72.3% [58.2–83.1%] vs. 42.6% [29.5–56.7%]; full table in `artifacts/depth-cis.json`). Seven Opus 5 levels across four games
 (`mazezam`, `dollyban`, `lightdown`, `sokoban_cubed`) hit Claude's 64,000-token single-turn output cap; excluding those
 four games leaves Opus's weighted score virtually unchanged (`0.640` vs. `0.641`).
 
@@ -118,7 +119,9 @@ puzzlebench/
     report.py, report_html.py       Cross-run Markdown, JSON, and HTML report generators
 games/<slug>/                       31 active games: game.toml + certificate.json (+ game.txt for 7 MIT demos)
 scripts/                            fetch_games.py (24 community gists), candidate screening & ranking utilities
-artifacts/eval2-31games.json        31-game hard-set and 14-game effort-scaling dataset
+artifacts/
+    eval2-31games.json              31-game hard-set and 14-game effort-scaling dataset
+    depth-cis.json                  Wilson 95% confidence intervals overall and by level depth (L1–3 to L10–12)
 docs/                               Benchmark design plan (plan.md) and per-run report snapshots (docs/reports/)
 tests/                              Unit and engine integration tests
 ```
